@@ -76,9 +76,10 @@ class FaceLandmarkDetector(object):
         return landmarks
 
 class FaceCropper:
-    def __init__(self, resolution, check_resolution=False, upper_limit_of_black_region_ratio=0.05):
+    def __init__(self, resolution, mirror_padding, check_resolution=False, upper_limit_of_black_region_ratio=0.05):
         self.resolution = resolution
         self.check_resolution = check_resolution
+        self.mirror_padding = mirror_padding
         self.upper_limit_of_black_region_ratio = upper_limit_of_black_region_ratio
         self.face_landmark_detector = FaceLandmarkDetector()
         self.n_all = 0
@@ -114,13 +115,18 @@ class FaceCropper:
         # area expantion and translation to center
         move_xy = np.array((input_img.size[0] / 2, input_img.size[1] / 2))
         translated_img_size = (input_img.size[0] * 2, input_img.size[1] * 2)
-        translated_img_array = np.zeros((input_img.size[1] * 2, input_img.size[0] * 2, 3), dtype=np.uint8)
+        if self.mirror_padding == True:
+          pad_w = input_img_array.shape[1]
+          pad_h = input_img_array.shape[0]
+          translated_img_array = np.pad(input_img_array, ((int(pad_h/2), int(pad_h/2)), (int(pad_w/2), int(pad_w/2)), (0, 0)), mode='reflect')
+        else:
+          translated_img_array = np.zeros((input_img.size[1] * 2, input_img.size[0] * 2, 3), dtype=np.uint8)
         index0 = (int(move_xy[1]), int(move_xy[1] + input_img.size[1]))
         index1 = (int(move_xy[0]), int(move_xy[0] + input_img.size[0]))
         translated_img_array[index0[0]:index0[1], index1[0]:index1[1] :] = input_img_array
 
         # rotate input_image on face_center
-        face_center = center_eyes + eye_to_mouth * 0.1 + move_xy # translate face_ceinter
+        face_center = center_eyes + eye_to_mouth * 0.1 + move_xy # translate face_center
         angle = 90 - np.degrees(np.arctan2(*new_x.tolist()))
         rotation_matrix = cv2.getRotationMatrix2D(tuple(face_center.tolist()), angle, scale=1)
         rotated_translated_img_array = cv2.warpAffine(translated_img_array, rotation_matrix, translated_img_size,
@@ -201,13 +207,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('input_dir', type=str)
     parser.add_argument('output_dir', type=str)
-    parser.add_argument('resolution', type=int, help='crop resolution. If you set resolution = -1, you can skip resizing process')
+    parser.add_argument('resolution', type=int, help='crop resolution. If you set resolution = -1, you can skip resizing process.')
+    parser.add_argument('--mirror_padding', action='store_true', default=False, help='If you add this option, mirror padding is excecuted.')
     args = parser.parse_args()
 
     image_names = [f for f in os.listdir(args.input_dir) if f.endswith(('.png', '.jpg'))]
     if not os.path.exists(args.output_dir):
         os.mkdir(args.output_dir)
-    face_cropper = FaceCropper(args.resolution, check_resolution=False, upper_limit_of_black_region_ratio=1.)
+    face_cropper = FaceCropper(args.resolution, check_resolution=False, mirror_padding=args.mirror_padding, upper_limit_of_black_region_ratio=1.)
 
     for image_name in image_names:
         image_path = os.path.join(args.input_dir, image_name)
