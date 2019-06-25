@@ -69,6 +69,7 @@ def reduce_tfevents(Old_Tfevents_Path, New_Tfevents_Dir):
 def reduce_all_tfevents(input_dir):
     search_path = os.path.join(input_dir, "**"+os.sep+"events.out.tfevents.*")
     tfevents_list = glob.glob(search_path, recursive=True)
+    tfevents_list.sort()
     for file_path in tfevents_list:
         old_tfevents = file_path
         new_tfevents_dir = os.path.dirname(file_path)
