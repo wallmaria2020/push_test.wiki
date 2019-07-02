@@ -3,6 +3,7 @@ tfeventsファイルに含まれる画像データを間引くことでtfevents�
 
 使い方:
 > python reduce reduce_all_tfevents.py dirname
+
 dirname: 削除したいtfeventsファイルが含まれるディレクトリ名
 
 動作: 
