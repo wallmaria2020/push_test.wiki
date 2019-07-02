@@ -2,7 +2,7 @@
 tfeventsファイルに含まれる画像データを間引くことでtfeventsファイルの容量を減らす
 
 使い方:
-> python reduce reduce_all_tfevents.py dirname
+> python reduce_all_tfevents.py dirname
 
 dirname: 削除したいtfeventsファイルが含まれるディレクトリ名
 
