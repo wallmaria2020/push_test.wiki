@@ -3,7 +3,7 @@ import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument('username', type=str)
 parser.add_argument('password', type=str)
-parser.add_argument('collaborator', type=int, default=0)
+parser.add_argument('collaborator', type=str)
 args = parser.parse_args()
 username = args.username
 password = args.password
