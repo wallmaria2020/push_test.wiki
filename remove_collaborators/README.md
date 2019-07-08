@@ -9,7 +9,7 @@ PyGithub
 ### usage
 
 ```
-python simple_crop.py username password collaborator_username
+python remove_collaborators.py username password collaborator_username
 ```
 
 username is the owner's username
