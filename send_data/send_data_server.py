@@ -50,6 +50,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--path', default='send_data_list.txt', help='directory')
     parser.add_argument('--server_name', default='waifu2x_x')
-    parser.add_argument('--ip_adress')
+    parser.add_argument('--ip_adress', default='35.160.253.189')
     args = parser.parse_args()
     main(args.path, args.server_name, args.ip_adress)

@@ -20,10 +20,9 @@ def upload_s3(zip_file, zip_filename):
     secretkey = "n8RWxDkXnIvuyBWzHBQPR9ryrZamG9GUg0bffDVE"
     region = "us-west-2"
     bucket_name = "image-zip"
-    storage_class = 'ONEZONE_IA'
 
     s3 = boto3.client('s3', aws_access_key_id=accesskey, aws_secret_access_key=secretkey, region_name=region)
-    s3.upload_file(zip_file ,bucket_name, zip_filename, ExtraArgs = {'StorageClass': 'STANDARD_IA'})
+    s3.upload_file(zip_file ,bucket_name, zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
 
 def main(path, server_name):
     if not os.path.exists(path):
