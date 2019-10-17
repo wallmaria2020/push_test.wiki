@@ -38,7 +38,6 @@ def main(path, server_name):
 
         # path
         replaced_line = line.replace('/', '@')
-        data_server_path = 'ubuntu@54.184.91.31:~/DATA_SET/todo/' + server_name
         rand = np.random.randint(10000)
         rand = '{:0=4}'.format(rand)
         zippath = server_name + '@' + replaced_line  + '@' + rand + '.zip'
@@ -47,11 +46,9 @@ def main(path, server_name):
         if not os.path.exists(destination):
             subprocess.run(['mkdir', destination])
 
-
         # COMMAND
         subprocess.run(['zip','-r',zippath,line])
         upload_s3(zippath, zippath)
-        subprocess.run(['scp','-r',zippath,data_server_path])
         subprocess.run(['rm', zippath])
         subprocess.run(['mv', line, destination])
 
