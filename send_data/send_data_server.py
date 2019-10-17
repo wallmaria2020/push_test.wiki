@@ -7,7 +7,7 @@ import glob
 import random
 import shutil
 
-def main(path, server_name):
+def main(path, server_name, ip_adress):
     if not os.path.exists(path):
         print('Invalid Path')
         sys.exit()
@@ -22,7 +22,7 @@ def main(path, server_name):
             os.mkdir('tmp_image')
         # path
         replaced_line = line.replace('/', '@')
-        data_server_path = 'ubuntu@54.184.91.31:~/DATA_SET/todo/' + server_name
+        data_server_path = 'ubuntu@'+ip_adress+':~/DATA_SET/todo/'
         rand = np.random.randint(10000)
         rand = '{:0=4}'.format(rand)
         zippath = server_name + '@' + replaced_line  + '@' + rand + '.zip'
@@ -50,5 +50,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--path', default='send_data_list.txt', help='directory')
     parser.add_argument('--server_name', default='waifu2x_x')
+    parser.add_argument('--ip_adress')
     args = parser.parse_args()
-    main(args.path, args.server_name)
+    main(args.path, args.server_name, args.ip_adress)
