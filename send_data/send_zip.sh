@@ -15,3 +15,5 @@ python send_s3.py --server_name $1
 python home.py --server_name $1
 
 bash ./conda.sh $1
+
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${1} is done.\"}" https://hooks.slack.com/services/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
