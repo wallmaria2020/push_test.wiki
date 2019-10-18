@@ -23,9 +23,7 @@ def main(path, server_name, ip_adress):
         # path
         replaced_line = line.replace('/', '@')
         data_server_path = 'ubuntu@'+ip_adress+':~/DATA_SET/todo/'
-        rand = np.random.randint(10000)
-        rand = '{:0=4}'.format(rand)
-        zippath = server_name + '@' + replaced_line  + '@' + rand + '.zip'
+        zippath = server_name + '@' + replaced_line  + '_sample.zip'
         destination = 'send_data_completed'
         print(zippath)
         dir_list = glob.glob(line+'/*')
