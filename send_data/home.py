@@ -54,7 +54,7 @@ def main(root_path, server_name, limit_num, dry_run):
         if entry.is_file():
             files.append(entry.name)
             continue
-        if entry.name in ['anaconda3', 'dg_util']:
+        if entry.name in ['anaconda3', 'dg_util', 'send_data_completed']:
             continue
         warn_dataset_dir(limit_num, entry)
         dirs.append(entry.path)
