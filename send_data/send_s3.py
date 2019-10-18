@@ -38,9 +38,7 @@ def main(path, server_name):
 
         # path
         replaced_line = line.replace('/', '@')
-        rand = np.random.randint(10000)
-        rand = '{:0=4}'.format(rand)
-        zippath = server_name + '@' + replaced_line  + '@' + rand + '.zip'
+        zippath = server_name + '@' + replaced_line  + '.zip'
         destination = 'send_data_completed'
         print(zippath)
         if not os.path.exists(destination):
