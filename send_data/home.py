@@ -1,0 +1,96 @@
+import argparse
+import boto3
+import os
+import subprocess
+import sys
+
+
+def inject_run(cmd, dry_run):
+    if dry_run:
+        print(' '.join(cmd))
+    else:
+        subprocess.run(cmd)
+
+
+def upload_s3(zip_file, zip_filename):
+    accesskey = "AKIASOBPM4L4WRVDV22J"
+    secretkey = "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"
+    region = "us-west-2"
+    bucket_name = "image-zip"
+
+    s3 = boto3.client('s3', aws_access_key_id=accesskey, aws_secret_access_key=secretkey, region_name=region)
+    s3.upload_file(zip_file ,bucket_name, zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
+
+
+def warn_dataset_dir(limit_num, dir_entry):
+    for (dir_path, sub_dirs, sub_files) in os.walk(dir_entry):
+        if not os.path.isdir(dir_path):
+            continue
+        if os.path.islink(dir_path):
+            continue
+        if os.path.basename(dir_path)[0] == ".":
+            continue
+
+        img_paths = [sub_file for sub_file in sub_files
+            if os.path.splitext(sub_file)[-1] == '.png'
+            or os.path.splitext(sub_file)[-1] == '.jpg']
+
+        len_img_paths = len(img_paths)
+        if len_img_paths > int(limit_num):
+            return print(dir_path + ': contains ' + str(len_img_paths) + ' images', file=sys.stderr)
+
+
+def main(root_path, server_name, limit_num, dry_run):
+    root_path = os.path.abspath(root_path)
+    root_path_replaced = root_path.replace('/', '@')
+
+    files = []
+    dirs = []
+    for entry in os.scandir(root_path):
+        if entry.name[0] == '.':
+            continue
+        if entry.is_symlink():
+            continue
+        if entry.is_file():
+            files.append(entry.name)
+            continue
+        if entry.name in ['anaconda3', 'dg_util']:
+            continue
+        warn_dataset_dir(limit_num, entry)
+        dirs.append(entry.path)
+
+    for dir_path in dirs:
+        dir_name = os.path.basename(dir_path)
+        tar_name = server_name + root_path_replaced + '@' + dir_name + '.tar.xz'
+        tar_path = os.path.join(root_path, tar_name)
+        inject_run(['tar', 'cJf', tar_path, '-C', os.path.dirname(dir_path), dir_name], dry_run)
+        if dry_run:
+            print('upload_s3:', tar_path)
+        else:
+            upload_s3(tar_path, tar_name)
+        inject_run(['rm', tar_path], dry_run)
+        if not dry_run:
+            print(tar_path)
+
+    if len(files) > 0:
+        tar_name = server_name + root_path_replaced + '.tar.xz'
+        tar_path = os.path.join(root_path, tar_name)
+        inject_run(['tar', 'cJf', tar_path, '-C', root_path] + files, dry_run)
+        if dry_run:
+            print('upload_s3:', tar_path)
+        else:
+            upload_s3(tar_path, tar_name)
+        inject_run(['rm', tar_path], dry_run)
+        if not dry_run:
+            print(tar_path)
+
+
+if __name__ == "__main__":
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dry_run', '--dry-run', action='store_true')
+    parser.add_argument('--limit_num', '--limit-num', default=100)
+    parser.add_argument('--path', default='/home/ubuntu')
+    parser.add_argument('--server_name', '--server-name')
+    args = parser.parse_args()
+    main(args.path, args.server_name, args.limit_num, args.dry_run)
