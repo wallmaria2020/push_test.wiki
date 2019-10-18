@@ -33,26 +33,26 @@ def main(path, server_name):
     lines = data.read().split('\n')
     for line in lines:
         if not os.path.exists(line):
-            print(line+'does not exist.')
+            print(line+' does not exist.')
             continue
 
         # path
         replaced_line = line.replace('/', '@')
-        zippath = server_name + '@' + replaced_line  + '.zip'
+        zippath = server_name + replaced_line  + '.tar.xz'
         destination = 'send_data_completed'
         print(zippath)
         if not os.path.exists(destination):
             subprocess.run(['mkdir', destination])
 
         # COMMAND
-        subprocess.run(['zip','-r',zippath,line])
+        subprocess.run(['tar', 'cJf', zippath, '-C', os.path.dirname(line), os.path.basename(line)])
         upload_s3(zippath, zippath)
         subprocess.run(['rm', zippath])
         subprocess.run(['mv', line, destination])
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument('--path', default='send_data_list.txt', help='directory')
+    parser.add_argument('--path', default='send_data_list.txt', help='text file listing dataset directory')
     parser.add_argument('--server_name')
     args = parser.parse_args()
     main(args.path, args.server_name)

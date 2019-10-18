@@ -23,26 +23,34 @@ def main(path, server_name, ip_adress):
         # path
         replaced_line = line.replace('/', '@')
         data_server_path = 'ubuntu@'+ip_adress+':~/DATA_SET/todo/'
-        zippath = server_name + '@' + replaced_line  + '_sample.zip'
+        zip_name = server_name + '@' + replaced_line  + '_sample.zip'
+        zip_dir_name = 'send_data_sample'
+        zip_path = os.path.join(zip_dir_name, zip_name)
         destination = 'send_data_completed'
-        print(zippath)
+        print(zip_path)
         dir_list = glob.glob(line+'/*')
         random.shuffle(dir_list)
         dir_list = dir_list[0:100]
-        zip_dir = server_name + '@' + replaced_line
-        if not os.path.exists('tmp_image/' + zip_dir):
-            os.mkdir('tmp_image/' + zip_dir)
+        sample_dir = server_name + '@' + replaced_line
+        if not os.path.exists('tmp_image/' + sample_dir):
+            os.mkdir('tmp_image/' + sample_dir)
         for image_dir in dir_list:
-            shutil.copy(image_dir, './tmp_image/'+zip_dir)
+            shutil.copy(image_dir, './tmp_image/'+sample_dir)
         if not os.path.exists(destination):
             subprocess.run(['mkdir', destination])
+        if not os.path.exists(zip_dir_name):
+            subprocess.run(['mkdir', zip_dir_name])
         
 
         # COMMAND
-        subprocess.run(['zip','-r',zippath,'tmp_image/'+zip_dir])
-        subprocess.run(['scp','-r',zippath,data_server_path])
+        subprocess.run(['zip', '-q', '-r', zip_path, 'tmp_image/'+sample_dir])
+        subprocess.run(['scp'
+            ,'-o', 'CheckHostIP=no'
+            ,'-o', 'StrictHostKeyChecking=no'
+            ,'-o', 'UserKnownHostsFile=/dev/null'
+            ,'-r', zip_path, data_server_path])
         subprocess.run(['rm', '-r', 'tmp_image'])
-        subprocess.run(['rm', zippath])
+        #subprocess.run(['rm', zip_path])
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
