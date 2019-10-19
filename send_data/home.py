@@ -102,7 +102,7 @@ def main(root_path, server_name, limit_num, dry_run):
             print('FAILED upload_s3: ', tar_path)
 
     for dir_path in dirs:
-    subprocess.run(['rm'] + files)
+        subprocess.run(['rm'] + files)
 
 if __name__ == "__main__":
 
