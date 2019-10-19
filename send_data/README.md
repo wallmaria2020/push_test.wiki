@@ -4,6 +4,8 @@ data_serverには，サンプル画像としてランダムに抽出した100枚
 
 ## 使い方
 data serverに転送元のインスタンスの公開鍵が登録されていなければ，鍵を作成して登録する．
+ログイン時にconda環境に入っているとシステムにインストールしたboto3を認識しないので，`conda deactivate`しておく．
+
 インスタンスの`/home/ubuntu`直下にこのディレクトリ(`send_data`)をコピーする．
 ```
 cd send_data
