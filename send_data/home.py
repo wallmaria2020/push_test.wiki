@@ -51,20 +51,19 @@ def main(root_path, server_name, limit_num, dry_run):
     root_path = os.path.abspath(root_path)
     root_path_replaced = root_path.replace('/', '@')
 
-    files = []
-    dirs = []
-    for entry in os.scandir(root_path):
-        if entry.name[0] == '.':
-            continue
-        if entry.is_symlink():
-            continue
-        if entry.is_file():
-            files.append(entry.name)
-            continue
-        if entry.name in ['anaconda3', 'dg_util', 'send_data', 'send_data_sample']:
-            continue
-        warn_dataset_dir(limit_num, entry)
-        dirs.append(entry.path)
+    entries = os.listdir(root_path)
+    files = [os.path.join(root_path, f) for f in entries
+        if f[0] != "."
+        and (os.path.islink(os.path.join(root_path, f))
+             or os.path.isfile(os.path.join(root_path, f)))]
+    dirs = [os.path.join(root_path, f) for f in entries
+        if f[0] != "."
+        and f not in ["anaconda3" , "dg_util" , "send_data" , "send_data_sample"]
+        and not os.path.islink(os.path.join(root_path, f))
+        and not os.path.isfile(os.path.join(root_path, f))]
+
+    for dir_path in os.listdir(root_path):
+        warn_dataset_dir(limit_num, dir_path)
 
     for dir_path in dirs:
         dir_name = os.path.basename(dir_path)
