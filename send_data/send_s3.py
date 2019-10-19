@@ -2,7 +2,6 @@ import subprocess
 import argparse
 import os
 import sys
-import numpy as np
 import boto3
 from botocore.exceptions import ClientError
 
