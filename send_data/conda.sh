@@ -12,6 +12,11 @@ if [ -f /opt/anaconda3/etc/profile.d/conda.sh ]; then
   source /opt/anaconda3/etc/profile.d/conda.sh
 elif [ -f $HOME/anaconda3/etc/profile.d/conda.sh ]; then
   source $HOME/anaconda3/etc/profile.d/conda.sh
+elif [ -f $HOME/miniconda3/etc/profile.d/conda.sh ]; then
+  source $HOME/miniconda3/etc/profile.d/conda.sh
+else
+  echo "conda is not detected!"
+  exit 1
 fi
 envs=$(conda info -e | awk '/^[^#]/ { print $1 }')
 
