@@ -2,7 +2,6 @@ import subprocess
 import argparse
 import os
 import sys
-import numpy as np
 import glob
 import random
 import shutil
