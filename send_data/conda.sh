@@ -8,6 +8,11 @@ fi
 workdir=.conda-export-to-zip
 zipfile=${1:+$1@}conda-env.zip
 
+if [ -f /opt/anaconda3/etc/profile.d/conda.sh ]; then
+  source /opt/anaconda3/etc/profile.d/conda.sh
+elif [ -f $HOME/anaconda3/etc/profile.d/conda.sh ]; then
+  source $HOME/anaconda3/etc/profile.d/conda.sh
+fi
 envs=$(conda info -e | awk '/^[^#]/ { print $1 }')
 
 mkdir -p ${workdir}
