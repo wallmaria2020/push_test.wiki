@@ -10,18 +10,30 @@ aws configure set aws_access_key_id AKIASOBPM4L4WRVDV22J
 aws configure set aws_secret_access_key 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
 aws configure set default.region ${region_name}
 
+echo "search_images_folder.py: start"
 python3 search_images_folder.py --limit_num 100
+echo "search_images_folder.py: done"
 if [ -s send_data_list.txt ]; then
     if [ $# = 3 ]; then
+        echo "send_data_server.py: start"
         python3 send_data_server.py --server_name ${server_name} --ip_adress $3
+        echo "send_data_server.py: done"
     else
+        echo "send_data_server.py: start"
         python3 send_data_server.py --server_name ${server_name} --ip_adress 35.160.253.189
+        echo "send_data_server.py: done"
     fi
+    echo "send_s3.py: start"
     python3 send_s3.py --server_name ${server_name}
+    echo "send_s3.py: done"
 fi
 
+echo "home.py: start"
 python3 home.py --server_name ${server_name}
+echo "home.py: done"
 
+echo "conda.sh: start"
 bash ./conda.sh ${server_name}
+echo "conda.sh: done"
 
 curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is done.\"}" https://hooks.slack.com/services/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
