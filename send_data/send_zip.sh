@@ -4,6 +4,7 @@ set -eu
 region_name=$1
 instance_name=$2
 server_name=${region_name}@${instance_name}
+slack_url=https://hooks.slack.com/services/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
 
 sudo apt-get install -y awscli python3-boto3
 aws configure set aws_access_key_id AKIASOBPM4L4WRVDV22J
@@ -22,6 +23,7 @@ if [ -s send_data_list.txt ]; then
     ssh -q -o CheckHostIP=no -o LogLevel=ERROR -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ubuntu@${data_server}
     if [ $? -ne 0 ]; then
         echo "Some error happened to accessing ubuntu@${data_server}"
+        curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is failed.\nssh error\"}" ${slack_url}
         exit 1
     fi
     echo "send_data_server.py: start"
@@ -40,4 +42,4 @@ echo "conda.sh: start"
 bash ./conda.sh ${server_name}
 echo "conda.sh: done"
 
-curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is done.\"}" https://hooks.slack.com/services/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
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is done.\"}" ${slack_url}
