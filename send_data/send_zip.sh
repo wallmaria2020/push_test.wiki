@@ -23,7 +23,7 @@ if [ -s send_data_list.txt ]; then
     else
         data_server=35.160.253.189
     fi
-    ssh -q -o CheckHostIP=no -o LogLevel=ERROR -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ubuntu@${data_server}
+    ssh -q -o CheckHostIP=no -o LogLevel=ERROR -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ubuntu@${data_server} exit
     if [ $? -ne 0 ]; then
         echo "Some error happened to accessing ubuntu@${data_server}"
         curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is failed.\nssh error\"}" ${slack_url}
