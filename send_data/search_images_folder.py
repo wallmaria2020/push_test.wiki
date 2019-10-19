@@ -30,7 +30,6 @@ def main(root_path, limit_num):
         and fold_path != "anaconda3"
         and fold_path != "dg_util"
         and fold_path != "send_data"
-        and fold_path != "send_data_completed"
         and fold_path != "send_data_sample"
         and os.path.isdir(os.path.join(root_path, fold_path))]
 

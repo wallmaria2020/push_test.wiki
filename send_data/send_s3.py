@@ -37,10 +37,7 @@ def main(path, server_name):
         # path
         replaced_line = line.replace('/', '@')
         zippath = server_name + replaced_line  + '.tar.xz'
-        destination = 'send_data_completed'
         print(zippath)
-        if not os.path.exists(destination):
-            subprocess.run(['mkdir', destination])
 
         # COMMAND
         subprocess.run(['tar', 'cJf', zippath, '-C', os.path.dirname(line), os.path.basename(line)])
