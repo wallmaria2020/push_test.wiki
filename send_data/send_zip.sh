@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 region_name=$1
 instance_name=$2
