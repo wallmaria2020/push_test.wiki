@@ -46,6 +46,7 @@ def main(path, server_name, ip_adress):
         subprocess.run(['zip', '-q', '-r', zip_path, 'tmp_image/'+sample_dir])
         subprocess.run(['scp'
             ,'-o', 'CheckHostIP=no'
+            ,'-o', 'LogLevel=ERROR'
             ,'-o', 'StrictHostKeyChecking=no'
             ,'-o', 'UserKnownHostsFile=/dev/null'
             ,'-r', zip_path, data_server_path])
