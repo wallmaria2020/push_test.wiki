@@ -46,7 +46,7 @@ def main(path, server_name):
         subprocess.run(['tar', 'cJf', zippath, '-C', os.path.dirname(line), os.path.basename(line)])
         if upload_s3(zippath, zippath):
             subprocess.run(['rm', zippath])
-            subprocess.run(['rm', line, destination])
+            subprocess.run(['rm', '-rf', line])
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
