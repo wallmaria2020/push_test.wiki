@@ -15,14 +15,18 @@ python3 search_images_folder.py --limit_num 100
 echo "search_images_folder.py: done"
 if [ -s send_data_list.txt ]; then
     if [ $# = 3 ]; then
-        echo "send_data_server.py: start"
-        python3 send_data_server.py --server_name ${server_name} --ip_adress $3
-        echo "send_data_server.py: done"
+        data_server=$3
     else
-        echo "send_data_server.py: start"
-        python3 send_data_server.py --server_name ${server_name} --ip_adress 35.160.253.189
-        echo "send_data_server.py: done"
+        data_server=35.160.253.189
     fi
+    ssh -q -o CheckHostIP=no -o LogLevel=ERROR -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ubuntu@${data_server}
+    if [ $? -ne 0 ]; then
+        echo "Some error happened to accessing ubuntu@${data_server}"
+        exit 1
+    fi
+    echo "send_data_server.py: start"
+    python3 send_data_server.py --server_name ${server_name} --ip_adress ${data_server}
+    echo "send_data_server.py: done"
     echo "send_s3.py: start"
     python3 send_s3.py --server_name ${server_name}
     echo "send_s3.py: done"
