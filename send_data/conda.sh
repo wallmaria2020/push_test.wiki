@@ -23,6 +23,6 @@ for env in ${envs}; do
 done
 
 zip -j ${zipfile} ${files}
-aws s3 cp --storage-class ONEZONE_IA ${zipfile} s3://image-zip/${zipfile}
+aws s3 cp --storage-class STANDARD_IA ${zipfile} s3://image-zip/${zipfile}
 
 rm -rf ${workdir} ${zipfile}
