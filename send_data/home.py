@@ -21,6 +21,13 @@ def upload_s3(zip_file, zip_filename):
     s3 = boto3.client('s3', aws_access_key_id=accesskey, aws_secret_access_key=secretkey, region_name=region)
     s3.upload_file(zip_file ,bucket_name, zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
 
+    try:
+        s3.head_object(Bucket=bucket_name, Key=zip_filename)
+    except ClientError as e:
+        return int(e.response['Error']['Code']) != 404
+    else:
+        return True
+
 
 def warn_dataset_dir(limit_num, dir_entry):
     for (dir_path, sub_dirs, sub_files) in os.walk(dir_entry):
@@ -64,26 +71,38 @@ def main(root_path, server_name, limit_num, dry_run):
         tar_name = server_name + root_path_replaced + '@' + dir_name + '.tar.xz'
         tar_path = os.path.join(root_path, tar_name)
         inject_run(['tar', 'cJf', tar_path, '-C', os.path.dirname(dir_path), dir_name], dry_run)
+        ret = True
         if dry_run:
             print('upload_s3:', tar_path)
         else:
-            upload_s3(tar_path, tar_name)
-        inject_run(['rm', tar_path], dry_run)
-        if not dry_run:
-            print(tar_path)
+            ret = upload_s3(tar_path, tar_name)
+        if ret:
+            inject_run(['rm', tar_path], dry_run)
+            inject_run(['rm', '-rf', dir_path], dry_run)
+            if not dry_run:
+                print(tar_path)
+        else:
+            print('FAILED upload_s3: ', tar_path)
 
     if len(files) > 0:
         tar_name = server_name + root_path_replaced + '.tar.xz'
         tar_path = os.path.join(root_path, tar_name)
         inject_run(['tar', 'cJf', tar_path, '-C', root_path] + files, dry_run)
+        ret = True
         if dry_run:
             print('upload_s3:', tar_path)
         else:
-            upload_s3(tar_path, tar_name)
-        inject_run(['rm', tar_path], dry_run)
-        if not dry_run:
-            print(tar_path)
+            ret = upload_s3(tar_path, tar_name)
+        if ret:
+            inject_run(['rm', tar_path], dry_run)
+            inject_run(['rm'] + files, dry_run)
+            if not dry_run:
+                print(tar_path)
+        else:
+            print('FAILED upload_s3: ', tar_path)
 
+    for dir_path in dirs:
+    subprocess.run(['rm'] + files)
 
 if __name__ == "__main__":
 

@@ -4,16 +4,7 @@ import os
 import sys
 import numpy as np
 import boto3
-
-def watch_s3():
-    accesskey = "AKIASOBPM4L4WRVDV22J"
-    secretkey = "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"
-    region = "us-west-2"
-    bucket_name = "image-zip"
-    s3 = boto3.resource('s3', aws_access_key_id=accesskey, aws_secret_access_key=secretkey, region_name=region)
-    mybucket = s3.Bucket('image-zip')
-    for object in mybucket.objects.all():
-        print(object)
+from botocore.exceptions import ClientError
 
 def upload_s3(zip_file, zip_filename):
     accesskey = "AKIASOBPM4L4WRVDV22J"
@@ -23,6 +14,13 @@ def upload_s3(zip_file, zip_filename):
 
     s3 = boto3.client('s3', aws_access_key_id=accesskey, aws_secret_access_key=secretkey, region_name=region)
     s3.upload_file(zip_file ,bucket_name, zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
+
+    try:
+        s3.head_object(Bucket=bucket_name, Key=zip_filename)
+    except ClientError as e:
+        return int(e.response['Error']['Code']) != 404
+    else:
+        return True
 
 def main(path, server_name):
     if not os.path.exists(path):
@@ -46,9 +44,9 @@ def main(path, server_name):
 
         # COMMAND
         subprocess.run(['tar', 'cJf', zippath, '-C', os.path.dirname(line), os.path.basename(line)])
-        upload_s3(zippath, zippath)
-        subprocess.run(['rm', zippath])
-        subprocess.run(['mv', line, destination])
+        if upload_s3(zippath, zippath):
+            subprocess.run(['rm', zippath])
+            subprocess.run(['rm', line, destination])
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
