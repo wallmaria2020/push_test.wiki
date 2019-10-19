@@ -23,7 +23,7 @@ def main(path, server_name, ip_adress):
         # path
         replaced_line = line.replace('/', '@')
         data_server_path = 'ubuntu@'+ip_adress+':~/DATA_SET/todo/'
-        zip_name = server_name + '@' + replaced_line  + '_sample.zip'
+        zip_name = server_name + replaced_line  + '_sample.zip'
         zip_dir_name = 'send_data_sample'
         zip_path = os.path.join(zip_dir_name, zip_name)
         destination = 'send_data_completed'
@@ -31,7 +31,7 @@ def main(path, server_name, ip_adress):
         dir_list = glob.glob(line+'/*')
         random.shuffle(dir_list)
         dir_list = dir_list[0:100]
-        sample_dir = server_name + '@' + replaced_line
+        sample_dir = server_name + replaced_line
         if not os.path.exists('tmp_image/' + sample_dir):
             os.mkdir('tmp_image/' + sample_dir)
         for image_dir in dir_list:
