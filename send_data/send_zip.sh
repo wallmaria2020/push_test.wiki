@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -eu
 
 region_name=$1
@@ -10,6 +10,9 @@ sudo apt-get install -y awscli python3-boto3
 aws configure set aws_access_key_id AKIASOBPM4L4WRVDV22J
 aws configure set aws_secret_access_key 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
 aws configure set default.region ${region_name}
+
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is starting.\"}" ${slack_url}
+SECONDS=0
 
 echo "search_images_folder.py: start"
 python3 search_images_folder.py --limit_num 100
@@ -42,4 +45,5 @@ echo "conda.sh: start"
 bash ./conda.sh ${server_name}
 echo "conda.sh: done"
 
-curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is done.\"}" ${slack_url}
+duration=$SECONDS
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is done.\nelapsed: ${duration} seconds.\"}" ${slack_url}
