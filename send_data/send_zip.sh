@@ -1,8 +1,8 @@
 #!/bin/bash
 set -eu
-
 region_name=$1
 instance_name=$2
+debug_mode=$3
 server_name=${region_name}@${instance_name}
 slack_url=https://hooks.slack.com/services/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
 
@@ -11,11 +11,19 @@ aws configure set aws_access_key_id AKIASOBPM4L4WRVDV22J
 aws configure set aws_secret_access_key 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
 aws configure set default.region ${region_name}
 
-curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is starting.\"}" ${slack_url}
+if [ ${debug_mode} = 1 ]; then
+    notify_str='This is debug mode.'
+else
+    notify_str=''
+fi
+
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is starting. ${notify_str}\"}" ${slack_url}
 SECONDS=0
 
 echo "search_images_folder.py: start"
-python3 search_images_folder.py --limit_num 100
+if [ ${debug_mode} = 0 ]; then
+    python3 search_images_folder.py --limit_num 100
+fi
 echo "search_images_folder.py: done"
 if [ -s send_data_list.txt ]; then
     if [ $# = 3 ]; then
@@ -32,19 +40,25 @@ if [ -s send_data_list.txt ]; then
     fi
     set -e
     echo "send_data_server.py: start"
-    python3 send_data_server.py --server_name ${server_name} --ip_adress ${data_server}
+    if [ ${debug_mode} = 0 ]; then
+        python3 send_data_server.py --server_name ${server_name} --ip_adress ${data_server}
+    fi
     echo "send_data_server.py: done"
     echo "send_s3.py: start"
-    python3 send_s3.py --server_name ${server_name}
+    if [ ${debug_mode} = 0 ]; then
+        python3 send_s3.py --server_name ${server_name}
+    fi
     echo "send_s3.py: done"
 fi
 
 echo "home.py: start"
-python3 home.py --server_name ${server_name}
+if [ ${debug_mode} = 0 ]; then
+    python3 home.py --server_name ${server_name}
+fi
 echo "home.py: done"
 
 echo "conda.sh: start"
-bash ./conda.sh ${server_name}
+sh ./conda.sh ${instance_name} ${slack_url}
 echo "conda.sh: done"
 
 duration=$SECONDS
