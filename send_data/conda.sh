@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/bin/bash
 set -e
 if [ -z "$1" ]; then
     echo "Please supply instance name."
@@ -31,8 +31,7 @@ if [ ${conda_flag} = 0 ]; then
   done
 
   zip -j ${zipfile} ${files}
-  aws s3 cp --storage-class ONEZONE_IA ${zipfile} s3://image-zip/home/${zipfile}
-
+  python3 send_conda.py --filename ${zipfile}
   rm -rf ${workdir} ${zipfile}
 fi
 exit 0

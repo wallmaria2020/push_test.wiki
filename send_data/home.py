@@ -2,6 +2,7 @@ import argparse
 import boto3
 import os
 import subprocess
+from botocore.exceptions import ClientError
 import sys
 
 

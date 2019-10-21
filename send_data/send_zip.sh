@@ -58,7 +58,7 @@ fi
 echo "home.py: done"
 
 echo "conda.sh: start"
-sh ./conda.sh ${instance_name} ${slack_url}
+bash ./conda.sh ${instance_name} ${slack_url}
 echo "conda.sh: done"
 
 duration=$SECONDS
