@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/bin/bash
 set -e
 if [ -z "$1" ]; then
     echo "Please supply instance name."
