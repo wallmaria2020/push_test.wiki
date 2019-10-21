@@ -16,7 +16,7 @@ elif [ -f $HOME/miniconda3/etc/profile.d/conda.sh ]; then
   source $HOME/miniconda3/etc/profile.d/conda.sh
 else
   echo "conda is not detected!"
-  exit 1
+  curl -X POST --data-urlencode
 fi
 envs=$(conda info -e | awk '/^[^#]/ { print $1 }')
 
@@ -28,6 +28,6 @@ for env in ${envs}; do
 done
 
 zip -j ${zipfile} ${files}
-aws s3 cp --storage-class STANDARD_IA ${zipfile} s3://image-zip/${zipfile}
+aws s3 cp --storage-class ONEZONE_IA ${zipfile} s3://image-zip/${zipfile}
 
 rm -rf ${workdir} ${zipfile}
