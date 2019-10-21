@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+conda_func{
 set -e
 if [ -z "$1" ]; then
     echo "Please supply instance name."
@@ -16,7 +17,7 @@ elif [ -f $HOME/miniconda3/etc/profile.d/conda.sh ]; then
   source $HOME/miniconda3/etc/profile.d/conda.sh
 else
   echo "conda is not detected!"
-  curl -X POST --data-urlencode
+  exit 2
 fi
 envs=$(conda info -e | awk '/^[^#]/ { print $1 }')
 
@@ -31,3 +32,5 @@ zip -j ${zipfile} ${files}
 aws s3 cp --storage-class ONEZONE_IA ${zipfile} s3://image-zip/${zipfile}
 
 rm -rf ${workdir} ${zipfile}
+exit 0
+}

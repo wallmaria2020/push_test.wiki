@@ -47,5 +47,13 @@ echo "conda.sh: start"
 bash ./conda.sh ${server_name}
 echo "conda.sh: done"
 
+. ./conda.sh
+conda_status=$(conda_func ${sever_name})
+if [ ${conda_status} -eq 2]; then
+    conda_str="conda is not detected."
+else
+    conda_str="conda backup is also done."
+fi
+
 duration=$SECONDS
-curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is done.\nelapsed: ${duration} seconds.\"}" ${slack_url}
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is done.\n${conda_str}\nelapsed: ${duration} seconds.\"}" ${slack_url}
