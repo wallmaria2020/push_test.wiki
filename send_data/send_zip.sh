@@ -26,8 +26,8 @@ if [ ${debug_mode} = 0 ]; then
 fi
 echo "search_images_folder.py: done"
 if [ -s send_data_list.txt ]; then
-    if [ $# = 3 ]; then
-        data_server=$3
+    if [ $# = 4 ]; then
+        data_server=$4
     else
         data_server=35.160.253.189
     fi
