@@ -31,7 +31,7 @@ if [ ${conda_flag} = 0 ]; then
   done
 
   zip -j ${zipfile} ${files}
-  aws s3 cp --storage-class ONEZONE_IA ${zipfile} s3://image-zip/${zipfile}
+  aws s3 cp --storage-class ONEZONE_IA ${zipfile} s3://image-zip/home/${zipfile}
 
   rm -rf ${workdir} ${zipfile}
 fi
