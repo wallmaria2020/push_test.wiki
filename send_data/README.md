@@ -22,6 +22,14 @@ data serverのIPアドレスを指定しなければ固定アドレスで動作�
 3. S3にインスタンスのフォルダ全体
 4. S3にconda環境
 
+## 転送場所について
+データサーバーはAWS/Oregon/data_server  
+`ssh ubuntu@35.160.253.189`  
+の`~/DATA_SET/todo`以下に画像の100枚サンプルのzipが保存される。
+
+S3の[image_zip](https://s3.console.aws.amazon.com/s3/buckets/image-zip/?region=us-west-2&tab=overview)の`image/`に画像のzipが、`home/`にそれ以外のzipが保存される。
+
+
 ## 挙動について
 
 ### 画像データの転送規則
