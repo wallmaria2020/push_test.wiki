@@ -15,7 +15,7 @@ def upload_s3(zip_file, zip_filename):
     s3.upload_file(zip_file ,bucket_name, 'home/'+zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
 
     try:
-        s3.head_object(Bucket=bucket_name, Key=zip_filename)
+        s3.head_object(Bucket=bucket_name, Key='home/'+zip_filename)
     except ClientError as e:
         return int(e.response['Error']['Code']) != 404
     else:
