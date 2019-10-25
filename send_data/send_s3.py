@@ -12,7 +12,7 @@ def upload_s3(zip_file, zip_filename):
     bucket_name = "image-zip"
 
     s3 = boto3.client('s3', aws_access_key_id=accesskey, aws_secret_access_key=secretkey, region_name=region)
-    s3.upload_file(zip_file ,bucket_name, 'image/'+zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
+    s3.upload_file(zip_file ,bucket_name, 'home/'+zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
 
     try:
         s3.head_object(Bucket=bucket_name, Key=zip_filename)
