@@ -2,8 +2,8 @@ import argparse
 import boto3
 import os
 import subprocess
-import sys
 from botocore.exceptions import ClientError
+import sys
 
 
 def inject_run(cmd, dry_run):
@@ -20,10 +20,14 @@ def upload_s3(zip_file, zip_filename):
     bucket_name = "image-zip"
 
     s3 = boto3.client('s3', aws_access_key_id=accesskey, aws_secret_access_key=secretkey, region_name=region)
-    s3.upload_file(zip_file ,bucket_name, zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
+    try:
+        s3.upload_file(zip_file ,bucket_name, 'home/'+zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
+    except Exception as e:
+        print("S3 sending error and retry...")
+        s3.upload_file(zip_file ,bucket_name, 'home/'+zip_filename, ExtraArgs = {'StorageClass': 'ONEZONE_IA'})
 
     try:
-        s3.head_object(Bucket=bucket_name, Key=zip_filename)
+        s3.head_object(Bucket=bucket_name, Key='home/'+zip_filename)
     except ClientError as e:
         return int(e.response['Error']['Code']) != 404
     else:
@@ -75,7 +79,7 @@ def main(root_path, server_name, limit_num, dry_run):
         if dry_run:
             print('upload_s3:', tar_path)
         else:
-            ret = upload_s3(tar_path, 'home/'+tar_name)
+            ret = upload_s3(tar_path, tar_name)
         if ret:
             inject_run(['rm', tar_path], dry_run)
             inject_run(['rm', '-rf', dir_path], dry_run)
@@ -92,7 +96,7 @@ def main(root_path, server_name, limit_num, dry_run):
         if dry_run:
             print('upload_s3:', tar_path)
         else:
-            ret = upload_s3(tar_path, 'home/'+tar_name)
+            ret = upload_s3(tar_path, tar_name)
         if ret:
             inject_run(['rm', tar_path], dry_run)
             inject_run(['rm'] + files, dry_run)
