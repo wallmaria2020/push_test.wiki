@@ -27,7 +27,9 @@ def main(path, server_name, ip_adress):
         zip_path = os.path.join(zip_dir_name, zip_name)
         destination = 'send_data_completed'
         print(zip_path)
-        dir_list = glob.glob(line+'/*')
+        dir_list = glob.glob(line+'/*.png')
+        dir_list.extend(glob.glob(line+'/*.jpg'))
+        dir_list.extend(glob.glob(line+'/*.jpeg'))
         random.shuffle(dir_list)
         dir_list = dir_list[0:100]
         sample_dir = server_name + replaced_line
