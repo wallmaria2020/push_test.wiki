@@ -20,6 +20,7 @@ fi
 curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name} is starting. ${notify_str}\"}" ${slack_url}
 SECONDS=0
 
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name}: search_images_folder.py. ${notify_str}\"}" ${slack_url}
 echo "search_images_folder.py: start"
 if [ ${debug_mode} = 0 ]; then
     python3 search_images_folder.py --limit_num 100
@@ -39,6 +40,7 @@ if [ -s send_data_list.txt ]; then
         exit 1
     fi
     set -e
+    curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name}: send_data_server.py. ${notify_str}\"}" ${slack_url}
     echo "send_data_server.py: start"
     if [ ${debug_mode} = 0 ]; then
         python3 send_data_server.py --server_name ${server_name} --ip_adress ${data_server}
@@ -51,6 +53,7 @@ if [ -s send_data_list.txt ]; then
     echo "send_s3.py: done"
 fi
 
+curl -X POST --data-urlencode "payload={\"text\":\"S3 backup of ${server_name}: home.py. ${notify_str}\"}" ${slack_url}
 echo "home.py: start"
 if [ ${debug_mode} = 0 ]; then
     python3 home.py --server_name ${server_name}
