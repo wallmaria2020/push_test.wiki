@@ -56,7 +56,7 @@ def get_face_parts_info(body_img):
 
         return face_box, r_eye_box, l_eye_box
 
-def get_eye_centers(r_eye_center, v_btw_eyes, face_center, rot_mat):
+def get_holizontalized_eye_centers(r_eye_center, v_btw_eyes, face_center, rot_mat):
     rot_r_eye_center = (face_center + np.dot(rot_mat, r_eye_center - face_center)).astype(np.int64)
     len_btw_eyes = np.linalg.norm(v_btw_eyes)
     rot_l_eye_center = (rot_r_eye_center + np.array([len_btw_eyes, 0])).astype(np.int64)
@@ -116,10 +116,10 @@ def get_cropped_face_image(body_img,
 
     # Cropping the rotated face
     rot_mat_2D = rot_mat[:, :2]
-    rot_r_eye_center, rot_l_eye_center = get_eye_centers(r_eye_center,
-                                                         v_btw_eyes,
-                                                         face_center,
-                                                         rot_mat_2D)
+    rot_r_eye_center, rot_l_eye_center = get_holizontalized_eye_centers(r_eye_center,
+                                                                        v_btw_eyes,
+                                                                        face_center,
+                                                                        rot_mat_2D)
     crop_face_box = get_crop_face_box(rot_r_eye_center, rot_l_eye_center,
                                       horiz_ratio_2_eyes, eyes_vrt_ratio)
     cropped_face_img = rot_face_img.crop(crop_face_box)
