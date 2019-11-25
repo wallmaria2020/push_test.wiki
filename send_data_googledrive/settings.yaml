@@ -1,0 +1,17 @@
+client_config_backend: settings
+client_config:
+  client_id: 812403941017-67lmk3n54nrl11e620cisouct5r16tr4.apps.googleusercontent.com
+  client_secret: ARSovKx3VRU743SfZYdLvFRR
+  # client_secret: 4/tgH5LKzK2pFTIyyzcwxUfUIuno4GfQ5o_3V14TJ3fp4s9BNXH4Qdvho
+
+save_credentials: True
+save_credentials_backend: file
+save_credentials_file: credentials.json
+
+get_refresh_token: True
+
+oauth_scope:
+  - https://www.googleapis.com/auth/drive.file
+  - https://www.googleapis.com/auth/drive
+  - https://www.googleapis.com/auth/drive.metadata
+  - https://www.googleapis.com/auth/drive.install
