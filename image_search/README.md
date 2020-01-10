@@ -9,7 +9,10 @@ python name2images.py keywords [--limit, -l] [--output, -o]
 ```
 
 If you enclose keywords in " ", can include spaces.
+
 ex) "市川海老蔵 (11代目)"
 
+
 If you add `--limit` option, you can set a number of download images.
+
 If you add `--output` option, you can set a output directory.
