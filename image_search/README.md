@@ -12,6 +12,10 @@
 python name2images.py keywords [--limit, -l] [--output, -o]
 ```
 
+You can specify multiple keywords by separating them with " , "
+
+ex) 石坂浩二,和泉元彌
+
 If you enclose keywords in " ", can include spaces.
 
 ex) "市川海老蔵 (11代目)"
