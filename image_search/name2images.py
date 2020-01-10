@@ -20,7 +20,9 @@ def main():
     if type(args.output) != type(None):
         output_path = args.output
     
-    arguments = {"keywords":args.keywords,"limit":limit,"output":output_path,"print_urls":True}   #creating list of arguments
+    print(limit, output_path)
+    
+    arguments = {"keywords":args.keywords,"limit":limit,"output_directory":output_path,"print_urls":True}   #creating list of arguments
     response.download(arguments)   #passing the arguments to the function
     
 if __name__ == "__main__":
