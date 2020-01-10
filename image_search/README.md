@@ -1,5 +1,9 @@
 # make a image directory by google_images_download
 
+### requiements
+- google_images_download
+- argparse
+
 ### usage
 
 - `name2images.py`
