@@ -1,6 +1,10 @@
 概要: 
 tfeventsファイルに含まれる画像データを間引くことでtfeventsファイルの容量を減らす
 
+requirment: 
+ - tensorflow==1.14 
+ - tqdm 
+
 使い方:
 > python reduce_all_tfevents.py dirname
 
