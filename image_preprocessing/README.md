@@ -40,3 +40,13 @@ python resize_square.py image_dir image_out_dir resolution
 ```
 python size_split.py input_dir output_dir split_size
 ```
+
+## Remove top and side
+Remove L pixels on the top and L / 2 pixels on the left and right of the image.
+### requiements
+- opencv
+### usage
+- `delete_region_other_than_below.py`
+```
+python delete_region_other_than_below.py --image_dir --L --output_dir [--workers]
+```
