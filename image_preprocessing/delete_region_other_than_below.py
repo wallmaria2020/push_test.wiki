@@ -3,11 +3,11 @@ import os, argparse
 from tqdm import tqdm
 import cv2 as cv
 
-def margin_crop(img_name, L, image_dir, output_dir):
+def margin_crop(img_name):
     img = cv.imread(os.path.join(image_dir_shared, img_name))
     L2 = int(L_shared/2)
     img = img[L_shared:,L2:-L2]
-    cv.imwrite(os.parh.join(output_dir_shared,img_name), img)
+    cv.imwrite(os.path.join(output_dir_shared,img_name), img)
 
 def initializer(image_dir,L,output_dir):
     global image_dir_shared,L_shared,output_dir_shared
