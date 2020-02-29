@@ -1,7 +1,8 @@
 # Azure face detection tool
 
 ##  concat 100 images and using face api
-Please rewrite subscription_key and face_api_url (in line 11 and 12).
+Please rewrite subscription_key and face_api_url (in line 11 and 12).   
+Json data has 'faceId', 'faceRectangle' and 'faceAttribute'. ('faceRectangle' is based on grid image (100*100))
 
 ### requiements
 - json

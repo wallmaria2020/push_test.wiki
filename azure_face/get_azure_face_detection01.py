@@ -37,6 +37,7 @@ def face_api(matrix_images_path, matrix_images, max_ress, output_dir):
             with open(output_dir + os.sep +
                       os.path.splitext(os.path.basename(matrix_images_path[i][top][left]))[0] +
                       '.json', 'w') as output:
+                # もしfaceRectangleが必要ならここでface['faceRectangle']を書き換えて出力してください
                 json.dump(face, output)
         os.remove(image_file_path)
         sleep(3)
