@@ -43,6 +43,6 @@ if __name__ == '__main__':
         if i == 0:
             celeba_features = features
         else:
-            celeba_features = np.vstack((celeba_features,features))
+            celeba_features = np.vstack((celeba_features, features))
     print(celeba_features.shape)
     np.save('vgg_features.npy', celeba_features)
