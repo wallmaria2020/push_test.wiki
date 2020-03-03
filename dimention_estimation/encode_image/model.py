@@ -6,7 +6,7 @@ class vgg(torch.nn.Module):
     def __init__(self):
         super().__init__()
 
-        self.vgg16 = vgg16(pretrained=True).cuda(7).eval()
+        self.vgg16 = vgg16(pretrained=True).cuda().eval()
 
 
     def forward(self, image):

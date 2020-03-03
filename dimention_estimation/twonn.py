@@ -6,45 +6,13 @@ from scipy.stats import pearsonr
 from sklearn import linear_model
 from math import sqrt
 from scipy.spatial.distance import pdist, squareform
+import argparse
 K = 300
 N = 100000
 D = 100
 
 def estimate(k1,k2,fraction=0.9,verbose=False):    
-    '''
-        Estimates the intrinsic dimension of a system of points from
-        the matrix of their distances X
-        
-        Args:
-        X : 2-D Matrix X (n,n) where n is the number of points
-        fraction : fraction of the data considered for the dimensionality
-        estimation (default : fraction = 0.9)
-        Returns:            
-        x : log(mu)    (*)
-        y : -(1-F(mu)) (*)
-        reg : linear regression y ~ x structure obtained with scipy.stats.linregress
-        (reg.slope is the intrinsic dimension estimate)
-        r : determination coefficient of y ~ x
-        pval : p-value of y ~ x
-            
-        (*) See cited paper for description
-        
-        Usage:
-            
-        _,_,reg,r,pval = estimate(X,fraction=0.85)
-            
-        The technique is described in : 
-            
-        "Estimating the intrinsic dimension of datasets by a 
-        minimal neighborhood information"       
-        Authors : Elena Facco, Maria d’Errico, Alex Rodriguez & Alessandro Laio        
-        Scientific Reports 7, Article number: 12140 (2017)
-        doi:10.1038/s41598-017-11873-y
-    
-    '''             
-     
-
-
+         
     zeros = np.where(k1 == 0)[0]
     if verbose:
         print('Found n. {} elements for which r1 = 0'.format(zeros.shape[0]))
@@ -98,9 +66,11 @@ def load_image(path):
 	return ret/255.0
     
 if __name__ == '__main__':
-    
-    dis_dir = '/home/song/dimention_estimate/distance_vgg_200k'
-    features  = np.load('vgg_features.npy')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--feature_path', type=str)
+    args = parser.parse_args()
+    feature_path = args.feature_path
+    features  = np.load(feature_path)
     features = torch.from_numpy(features).cuda()
     k1 = np.zeros(N)
     k2 = np.zeros(N)

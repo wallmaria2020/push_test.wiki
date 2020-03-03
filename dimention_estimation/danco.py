@@ -6,15 +6,12 @@ import itertools
 from scipy.special import gammainc,iv,digamma,comb
 from time import *
 import torch.nn.functional as F
+import argparse
+
 K = 30
 N = 20000
 D = 100
-'''
-def d_ml(sorted_dis, indices):
-    r_hat = np.zeros(N)
-    for i inrange(N):
-        sorted_dis, indices
-'''
+
 def ll(d,r):
     ll_d = N*np.log(K*d) + (d+1)*np.sum(np.log(r)) + (K-1)*np.sum(np.log(1-np.power(r,d)))
     return ll_d
@@ -30,31 +27,6 @@ def cov(m, y=None):
     cov = 1 / (x.size(1) - 1) * x.mm(x.t())
     return cov
 
-'''
-def angels(xk_hat):
-    combs = np.array(list(itertools.combinations(xk_hat,2)))
-    xz = combs[:,0,:]
-    xj = combs[:,1,:]
-
-    cos_theta = np.sum(xz*xj, axis=1)/(np.sqrt(np.sum(xz*xz,axis=1))*np.sqrt(np.sum(xj*xj,axis=1)))
-    theta_hat = np.arccos(cos_theta)
-    return theta_hat
-'''
-'''
-def angels(xk_hat):
-    combs = np.array(list(itertools.combinations(xk_hat,2)))
-    angele_begin_time = time()
-    xz = combs[:,0,:]
-    xj = combs[:,1,:]
-    xz = torch.from_numpy(xz).cuda()
-    xj = torch.from_numpy(xj).cuda()
-    cos_theta = torch.sum(xz*xj, dim=1)/(torch.sqrt(torch.sum(xz*xz,dim=1))*torch.sqrt(torch.sum(xj*xj,dim=1)))
-    theta_hat = torch.acos(cos_theta)
-    angele_end_time = time()
-    print('angle time',angele_end_time-angele_begin_time)
-
-    return theta_hat
-'''
 def angels(xk_hat):
     #angele_begin_time = time()    
     combs_indice = torch.combinations(torch.arange(xk_hat.shape[0]))
@@ -70,21 +42,7 @@ def angels(xk_hat):
     
 
     return theta_hat
-'''
-def circ_stats(theta_hat):
-    nu = np.arctan2(np.sum(np.sin(theta_hat)),np.sum(np.cos(theta_hat)))
-    eta = np.sqrt(np.power(np.mean(np.cos(theta_hat)),2) + np.power(np.mean(np.sin(theta_hat)),2))
-    tau = 0
-    if eta < 0.53:
-        tau = 2 * eta + np.power(eta,3) + (5*np.power(eta,5)/6)
-    if eta >= 0.53 and eta <0.85:
-        tau = -0.4 + 1.39 * eta + 0.43/(1-eta)
-    if eta >= 0.85:
-        tau = 1 / (np.power(eta,3) - 4*np.power(eta,2) + 3*eta)
-    if(eta == 0):
-        print(tau)
-    return nu,tau
-'''
+
 
 def circ_stats(theta_hat):
     
@@ -98,21 +56,7 @@ def circ_stats(theta_hat):
     if eta >= 0.85:
         tau = 1 / (torch.pow(eta,3) - 4*torch.pow(eta,2) + 3*eta)
     nu = nu.cpu().numpy()
-    '''
-    if isinstance(tau,int):
-        for i in list(theta_hat.cpu().numpy()):
-            if i >= 0 or i <0:
-                continue
-            else:
-                print(i)
-        print(theta_hat.dtype)
-        print(torch.cos(theta_hat).dtype)
-        print(torch.mean(theta_hat))
-        print(torch.sum(torch.cos(theta_hat)))
-        print(torch.mean(torch.cos(theta_hat)))
-        #cos_t = (torch.cos(theta_hat))
 
-    '''
     tau = tau.cpu().numpy()
     return nu,tau
 
@@ -137,10 +81,7 @@ def danco_statics(data,d):
         distance = torch.cdist(features1,features,p=2).squeeze()
         sorted_dis, indices = distance.sort()
 
-        '''
-        sorted_dis = sorted_dis.cpu().numpy()
-        indices = indices.cpu().numpy()
-        '''
+
         
         xk1_dis_sorted = sorted_dis[1:K+2]
         xk1_indices = indices[1:K+2]
@@ -219,10 +160,12 @@ def kl_distance(real_d_ml,ref_d_ml):
     kl_d = kld_a-kld_b
     return kl_d
 if __name__ == '__main__':
-    dis_dir = '/home/song/dimention_estimate/distance_vgg_200k'
-    #distances = sorted([f for f in os.listdir(dis_dir) if os.path.isfile(os.path.join(dis_dir, f))])
-    #print(len(distances))
-    features  = np.load('vgg_features.npy')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--feature_path', type=str)
+    args = parser.parse_args()
+    feature_path = args.feature_path
+
+    features  = np.load(feature_path)
     begin_time = time()    
     real_d_ml, real_mu_nu_hat, real_mu_tau_hat = danco_statics(features,D)
     min_kl = float("inf")

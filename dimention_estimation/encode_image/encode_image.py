@@ -16,6 +16,10 @@ import numpy as np
 from tqdm import tqdm
 if __name__ == '__main__':
 
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dataset_dir', type=str)
+    args = parser.parse_args()
+    dataset_dir = args.dataset_dir
     normalize = transforms.Normalize(mean=[0.485, 0.456, 0.406],
                                      std=[0.229, 0.224, 0.225])
     data_transform = transforms.Compose([
@@ -24,7 +28,7 @@ if __name__ == '__main__':
         transforms.Normalize(mean=[0.485, 0.456, 0.406],
                              std=[0.229, 0.224, 0.225])
     ])
-    celeba_dataset = datasets.ImageFolder(root='/home/song/dataset_test',
+    celeba_dataset = datasets.ImageFolder(root=dataset_dir,
                                            transform=data_transform)
 
     dataset_loader = torch.utils.data.DataLoader(celeba_dataset,
@@ -32,7 +36,7 @@ if __name__ == '__main__':
                                              num_workers=4)
     for i, data in enumerate(tqdm(dataset_loader)):
         image, _ = data
-        image = image.cuda(7)
+        image = image.cuda()
         encoder = vgg()
         features = encoder(image)
         features = features.cpu().detach().numpy()
