@@ -151,6 +151,16 @@ class FaceCropper:
             cropped_image: cropped image (dtype=PIL.image)
         '''
         input_img = Image.open(image_path).convert("RGB")
+        return self.crop_face_from_image(input_img)
+    
+    def crop_face_from_image(self, input_img):
+        '''
+        crop image from given input_img.
+        Input
+            input_img: input image (dtype=PIL.image)
+        Output
+            cropped_image: cropped image (dtype=PIL.image)
+        '''
         self.n_all += 1
 
         input_img_array = np.asarray(input_img)
