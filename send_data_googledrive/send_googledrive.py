@@ -43,7 +43,7 @@ def send_google(dir_path, parents_id):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--dir_name', type=str, default='./send_tmp')
-    parser.add_argument('--google_dir_name', type=str, default='AWS')
+    parser.add_argument('--google_dir_name', type=str, default='Dev-Data')
     global opt
     opt = parser.parse_args()
 
