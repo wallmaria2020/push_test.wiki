@@ -1,7 +1,7 @@
 client_config_backend: settings
 client_config:
-  client_id: 812403941017-67lmk3n54nrl11e620cisouct5r16tr4.apps.googleusercontent.com
-  client_secret: ARSovKx3VRU743SfZYdLvFRR
+  client_id: 383366767753-8irs8flngcbmetie7otgq3o6ph5969r9.apps.googleusercontent.com
+  client_secret: ZQNhpMC209UxnTaBj9gC_BCr
   # client_secret: 4/tgH5LKzK2pFTIyyzcwxUfUIuno4GfQ5o_3V14TJ3fp4s9BNXH4Qdvho
 
 save_credentials: True
