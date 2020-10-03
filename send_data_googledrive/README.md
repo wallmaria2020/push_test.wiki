@@ -5,7 +5,7 @@
 
 ## 使い方
 
-1つのディレクトリに"settings.yaml"、"search_googledrive.py"、"send_googledrive.py"(送信)、"receive_googledrive"(受信)を揃えてください。
+1つのディレクトリに"settings.yaml"、"search_googledrive.py"、"send_googledrive.py"(送信)、"receive_googledrive.py"(受信)を揃えてください。
 
 初めて使う場合、ブラウザで認証を行う必要があります(.pyのいずれかを実行すると勝手に認証ページを開いてくれます)。
 
