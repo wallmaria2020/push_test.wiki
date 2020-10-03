@@ -1,4 +1,3 @@
-import subprocess
 from pydrive.auth import GoogleAuth
 from pydrive.drive import GoogleDrive
 from pydrive.files import ApiRequestError
@@ -9,6 +8,8 @@ import glob
 import shutil
 import argparse
 from urllib.error import HTTPError
+
+from search_googledrive import get_id
 
 def send_google(dir_path, parents_id):
     dirname = os.path.abspath(dir_path)
@@ -42,8 +43,8 @@ def send_google(dir_path, parents_id):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--dir_name', type=str, default='./send_tmp')
-    parser.add_argument('--google_dir_name', type=str, default='Dev-Data')
+    parser.add_argument('--local_dir_name', type=str, default='./send_tmp')
+    parser.add_argument('--google_drive_path', type=str, default='Dev-Data')
     global opt
     opt = parser.parse_args()
 
@@ -51,12 +52,11 @@ if __name__ == '__main__':
     gauth.CommandLineAuth()
     global drive
     drive = GoogleDrive(gauth)
-
-    parents_dir = drive.ListFile({'maxResults':1, 'q': 'title="'+opt.google_dir_name+'" and mimeType="application/vnd.google-apps.folder"', 'corpora': "drive", 'driveId': "0AGFWhUXxvMjcUk9PVA",'includeItemsFromAllDrives': "true",'supportsAllDrives': "true"}).GetList()
     
-    if len(parents_dir) is 0:
-        print(opt.google_dir_name + 'does not exist in Google Drive.')
+    target_id, type, parents_id = get_id(drive, opt.google_drive_path)
+    
+    if target_id == None:
+        print(opt.google_drive_path + ' does not exist in Google Drive.')
         sys.exit()
     else:
-        parents_id = parents_dir[0]['id']
-        send_google(opt.dir_name, parents_id)
+        send_google(opt.local_dir_name, target_id)
