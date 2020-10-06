@@ -3,6 +3,13 @@
 
 送信、受信の両方で、ディレクトリの構造は保存されます。
 
+※2020/10/6時点で、ライブラリに修正が必要
+
+```
+/home/[user name]/anaconda3/lib/python3.7/site-packages/pydrive/files.py
+235行目からの()内にsupportsTeamDrives=Trueを追加
+```
+
 ## 使い方
 
 1つのディレクトリに"settings.yaml"、"search_googledrive.py"、"send_googledrive.py"(送信)、"receive_googledrive.py"(受信)を揃えてください。
