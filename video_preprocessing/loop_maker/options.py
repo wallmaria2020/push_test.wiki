@@ -1,0 +1,22 @@
+import argparse
+
+
+def get_args():
+    parser = argparse.ArgumentParser()
+    # loop maker
+    parser.add_argument("input_video", type=str)
+    parser.add_argument('--side_frames', '-S', default=200, type=int)
+    parser.add_argument('--output_length_sec', '-L', default=-1, type=int)
+    # rife
+    parser.add_argument('--gpu_id', dest='gpu', type=str, default='0')
+    parser.add_argument('--UHD', dest='UHD', action='store_true', help='support 4k video')
+    parser.add_argument('--skip', dest='skip', action='store_true', help='whether to remove static frames before processing')
+    parser.add_argument('--fps', dest='fps', type=int, default=30)
+    parser.add_argument('--png', dest='png', action='store_true', help='whether to vid_out png format vid_outs')
+    parser.add_argument('--ext', dest='ext', type=str, default='mp4', help='vid_out video extension')
+    parser.add_argument('--exp', dest='exp', type=int, default=1)
+    parser.add_argument('--loop_in_mid', action='store_true')
+
+    args = parser.parse_args()
+
+    return args
