@@ -5,8 +5,11 @@ def get_args():
     parser = argparse.ArgumentParser()
     # loop maker
     parser.add_argument("input_video", type=str)
+    parser.add_argument('--output_dir', type=str, default='.')
     parser.add_argument('--side_frames', '-S', default=200, type=int)
     parser.add_argument('--output_length_sec', '-L', default=-1, type=int)
+    parser.add_argument('--interpolate', action='store_true')
+    parser.add_argument('--only_make_loop', action='store_true')
     # rife
     parser.add_argument('--gpu_id', dest='gpu', type=str, default='0')
     parser.add_argument('--UHD', dest='UHD', action='store_true', help='support 4k video')
@@ -16,7 +19,6 @@ def get_args():
     parser.add_argument('--ext', dest='ext', type=str, default='mp4', help='vid_out video extension')
     parser.add_argument('--exp', dest='exp', type=int, default=1)
     parser.add_argument('--loop_in_mid', action='store_true')
-
     args = parser.parse_args()
 
     return args
