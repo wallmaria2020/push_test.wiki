@@ -11,9 +11,14 @@ RUN apt install  -y ffmpeg
 #RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.5 2
 
 RUN pip3 install -U pip
-RUN pip3 install torch==1.6.0+cu101 torchvision==0.7.0+cu101 -f https://download.pytorch.org/whl/torch_stable.html
-RUN pip3 install opencv-python
-RUN pip3 install numpy tqdm sk-video moviepy scipy
-WORKDIR /home/user/share
+# RUN pip3 install torch==1.6.0+cu101 torchvision==0.7.0+cu101 -f https://download.pytorch.org/whl/torch_stable.html
+# RUN pip3 install opencv-python
+# RUN pip3 install numpy tqdm sk-video moviepy scipy
+COPY requirements.txt ./
+RUN pip3 install -r requirements.txt --no-cache-dir
+
+COPY . .
 
 ENV LD_LIBRARY_PATH=LD_LIBRARY_PATH:/usr/local/cuda-10.1/compat
+ENV PORT 5000
+# CMD exec gunicorn --bind :$PORT --workers 1 --threads 3 --timeout 300 api:app

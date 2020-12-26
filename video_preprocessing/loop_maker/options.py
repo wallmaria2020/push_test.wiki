@@ -1,7 +1,7 @@
 import argparse
 
 
-def get_args():
+def get_args(input_video):
     parser = argparse.ArgumentParser()
     # loop maker
     parser.add_argument("input_video", type=str)
@@ -19,6 +19,8 @@ def get_args():
     parser.add_argument('--ext', dest='ext', type=str, default='mp4', help='vid_out video extension')
     parser.add_argument('--exp', dest='exp', type=int, default=1)
     parser.add_argument('--loop_in_mid', action='store_true')
-    args = parser.parse_args()
-
+    if input_video is None:
+        args = parser.parse_args()
+    elif input_video is not None:
+        args = parser.parse_args([input_video])
     return args
