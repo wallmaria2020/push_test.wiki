@@ -1,4 +1,6 @@
 import argparse
+import functools
+import time
 
 
 def get_args(input_video=None):
@@ -26,3 +28,17 @@ def get_args(input_video=None):
     # args = parser.parse_args()
     args.ext = '.' + args.ext
     return args
+
+
+def benchmark(func):
+    '''
+    デコレートした関数の実行時間を計測する関数
+    '''
+    @functools.wraps(func)
+    def Wrapper(*arg, **kw):
+        stime = time.clock()
+        ret = func(*arg, **kw)
+        etime = time.clock()
+        print('{0}: {1:,f}ms'.format(func.__name__, (etime - stime) * 1000))
+        return ret
+    return Wrapper

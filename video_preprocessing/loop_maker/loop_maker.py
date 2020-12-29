@@ -3,11 +3,13 @@ import numpy as np
 import os
 from tqdm import tqdm
 import scipy.stats
-import argparse
+# import argparse
+from options import benchmark
 from options import get_args
 from interpolate_loop_vid import interpolate_loop
 
 
+@benchmark
 def loop_maker(_args):
     args = _args
 
@@ -15,7 +17,7 @@ def loop_maker(_args):
     # setting
     filename = args.input_video
 
-    mes = "_AbsMean_centerRGBdist"
+    # mes = "_AbsMean_centerRGBdist"
     side_frames = args.side_frames
     window_size = 9
     stride_size = 3
@@ -97,9 +99,9 @@ def loop_maker(_args):
         print("front flows")
         prvs = None
         front_flow_writer = cv2.VideoWriter(
-                os.path.join(args.output_dir, base + "_FrontOpticalFlow" + ext),
-                fmt, frame_rate, resize
-                )
+            os.path.join(args.output_dir, base + "_FrontOpticalFlow" + ext),
+            fmt, frame_rate, resize
+        )
         for i in tqdm(range(front_frames_space[0], front_frames_space[1], 1)):
             p = video.set(cv2.CAP_PROP_POS_FRAMES, i)
             ret, frame = video.read()
@@ -128,9 +130,9 @@ def loop_maker(_args):
         print("back flows")
         prvs = None
         back_flow_writer = cv2.VideoWriter(
-                os.path.join(args.output_dir, base + "_BackOpticalFlow" + ext),
-                fmt, frame_rate, resize
-                )
+            os.path.join(args.output_dir, base + "_BackOpticalFlow" + ext),
+            fmt, frame_rate, resize
+        )
         for i in tqdm(range(back_frames_space[0], back_frames_space[1], 1)):
             p = video.set(cv2.CAP_PROP_POS_FRAMES, i)
             ret, frame = video.read()
