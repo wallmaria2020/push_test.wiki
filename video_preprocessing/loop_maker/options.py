@@ -1,7 +1,7 @@
 import argparse
 
 
-def get_args(input_video):
+def get_args(input_video=None):
     parser = argparse.ArgumentParser()
     # loop maker
     parser.add_argument("input_video", type=str)
