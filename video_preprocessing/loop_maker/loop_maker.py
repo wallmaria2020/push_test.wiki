@@ -221,6 +221,7 @@ def loop_maker(_args):
         cv2.destroyAllWindows()
 
     if not args.only_make_loop:
+        print('start to interpolate loop')
         interpolate_loop(args)
 
 

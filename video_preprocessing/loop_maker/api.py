@@ -30,12 +30,13 @@ def save_request_file(file_key, req_files):
 def loopmaker_api():
     try:
         input_video = save_request_file("loopVideo", request.files)  # mp4 file
-        base, ext = os.path.splitext(input_video)
+        basename = os.path.basename(input_video)
+        base, ext = os.path.splitext(basename)
         # out_path = os.path.join("temp", app.config["OUTPUT_FILENAME"])
-        out_path = os.path.join('temp', base + '_loop_interpolate.' + ext)
+        out_path = os.path.join('temp', base + '_loop_interpolate' + ext)
 
         args = get_args(input_video)
-        arga.output_dir = "temp"
+        args.output_dir = "temp"
         loop_maker(args)
     except (ValueError, RuntimeError, NameError) as e:
         return (

@@ -49,6 +49,9 @@ def interpolate_loop(_args):
         ret, lastframe = videoCapture.read()
         lastframe = lastframe[:, :, ::-1].copy()
         fourcc = cv2.VideoWriter_fourcc('m', 'p', '4', 'v')
+        basename = os.path.basename(args.input_video)
+        base, ext = os.path.splitext(basename)
+
         video_path_wo_ext, ext = os.path.splitext(args.input_video)
         print('{}.{}, {} frames in total, {}FPS to {}FPS'.format(video_path_wo_ext, args.ext, tot_frame, fps, args.fps))
         if args.png == False and fpsNotAssigned == True and not args.skip:
@@ -67,7 +70,7 @@ def interpolate_loop(_args):
     h, w, _ = lastframe.shape
     vid_out = None
 
-    out_vid_path = video_path_wo_ext + '_interpolate.' + args.ext
+    out_vid_path = os.path.join(args.output_dir, base + '_interpolate' + args.ext)
     vid_out = cv2.VideoWriter(out_vid_path, fourcc, args.fps, (w, h))
     print(args.fps)
     ###############
