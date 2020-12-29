@@ -53,7 +53,7 @@ def interpolate_loop(_args):
         base, ext = os.path.splitext(basename)
 
         video_path_wo_ext, ext = os.path.splitext(args.input_video)
-        print('{}.{}, {} frames in total, {}FPS to {}FPS'.format(video_path_wo_ext, args.ext, tot_frame, fps, args.fps))
+        print('{}{}, {} frames in total, {}FPS to {}FPS'.format(video_path_wo_ext, args.ext, tot_frame, fps, args.fps))
         if args.png == False and fpsNotAssigned == True and not args.skip:
             print("The audio will be merged after interpolation process")
         else:
@@ -111,6 +111,8 @@ def interpolate_loop(_args):
     vid_out.release()
 
     print('process done')
+
+    return out_vid_path
 
 
 def video_write(vid_out, fronts, backs, output, args):

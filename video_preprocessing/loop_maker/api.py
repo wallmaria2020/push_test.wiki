@@ -33,11 +33,11 @@ def loopmaker_api():
         basename = os.path.basename(input_video)
         base, ext = os.path.splitext(basename)
         # out_path = os.path.join("temp", app.config["OUTPUT_FILENAME"])
-        out_path = os.path.join('temp', base + '_loop_interpolate' + ext)
+        # out_path = os.path.join('temp', base + '_loop_interpolate' + ext)
 
         args = get_args(input_video)
         args.output_dir = "temp"
-        loop_maker(args)
+        out_path = loop_maker(args)
     except (ValueError, RuntimeError, NameError) as e:
         return (
             jsonify(

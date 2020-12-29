@@ -192,7 +192,7 @@ def loop_maker(_args):
         # find loop block
         print("clip loop block")
         # loop_vid_path = os.path.join(args.output_dir, base + "_LoopBlock%s_%d_%d_%d" % (mes, side_frames, window_size, stride_size) + ext)
-        loop_vid_path = os.path.join(args.output_dir, base + '_loop.{}'.format(ext))
+        loop_vid_path = os.path.join(args.output_dir, base + '_loop{}'.format(ext))
         loop_writer = cv2.VideoWriter(
             loop_vid_path,
             fmt, frame_rate, size
@@ -222,9 +222,11 @@ def loop_maker(_args):
 
     if not args.only_make_loop:
         print('start to interpolate loop')
-        interpolate_loop(args)
+        loop_vid_path = interpolate_loop(args)
+
+    return loop_vid_path
 
 
 if __name__ == "__main__":
     _args = get_args()
-    loop_maker(_args)
+    _ = loop_maker(_args)
