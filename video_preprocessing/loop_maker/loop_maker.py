@@ -191,7 +191,8 @@ def loop_maker(_args):
         # ===============================================================
         # find loop block
         print("clip loop block")
-        loop_vid_path = os.path.join(args.output_dir, base + "_LoopBlock%s_%d_%d_%d" % (mes, side_frames, window_size, stride_size) + ext)
+        # loop_vid_path = os.path.join(args.output_dir, base + "_LoopBlock%s_%d_%d_%d" % (mes, side_frames, window_size, stride_size) + ext)
+        loop_vid_path = os.path.join(args.output_dir, base + '_loop.{}'.format(ext))
         loop_writer = cv2.VideoWriter(
             loop_vid_path,
             fmt, frame_rate, size

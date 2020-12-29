@@ -4,7 +4,6 @@ import torch
 from flask import Flask, jsonify, request, send_file
 from werkzeug.utils import secure_filename
 
-from utils import load_model
 from loop_maker import loop_maker
 from options import get_args
 
@@ -31,7 +30,9 @@ def save_request_file(file_key, req_files):
 def loopmaker_api():
     try:
         input_video = save_request_file("loopVideo", request.files)  # mp4 file
-        out_path = os.path.join("temp", app.config["OUTPUT_FILENAME"])
+        base, ext = os.path.splitext(input_video)
+        # out_path = os.path.join("temp", app.config["OUTPUT_FILENAME"])
+        out_path = os.path.join('temp', base + '_loop_interpolate.' + ext)
 
         args = get_args(input_video)
         arga.output_dir = "temp"

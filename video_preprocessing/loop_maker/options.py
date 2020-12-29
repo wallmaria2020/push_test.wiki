@@ -23,4 +23,5 @@ def get_args(input_video):
         args = parser.parse_args()
     elif input_video is not None:
         args = parser.parse_args([input_video])
+    # args = parser.parse_args()
     return args
