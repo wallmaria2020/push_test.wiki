@@ -17,7 +17,7 @@ def get_args(input_video=None):
     parser.add_argument('--fps', dest='fps', type=int, default=30)
     parser.add_argument('--png', dest='png', action='store_true', help='whether to vid_out png format vid_outs')
     parser.add_argument('--ext', dest='ext', type=str, default='mp4', help='vid_out video extension')
-    parser.add_argument('--exp', dest='exp', type=int, default=1)
+    parser.add_argument('--exp', dest='exp', type=int, default=3)
     parser.add_argument('--loop_in_mid', action='store_true')
     if input_video is None:
         args = parser.parse_args()
