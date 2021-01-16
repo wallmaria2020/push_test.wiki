@@ -172,7 +172,11 @@ class FaceCropper:
         self.n_all += 1
 
         input_img_array = np.asarray(input_img)
-        flattened_landmarks_list, score_list = self.face_landmark_detector.detect(input_img_array, return_type='points')
+        try:
+            flattened_landmarks_list, score_list = self.face_landmark_detector.detect(input_img_array, return_type='points')
+        except:
+            return None
+
         if flattened_landmarks_list is None:
             # print(image_path)
             # print("landmarks are not detected")
@@ -263,6 +267,8 @@ def main():
             # if i > 90:
             #     break
             crop_data = face_cropper.crop_face_from_image(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
+            if crop_data is None:
+                continue
             crop_cood = crop_data[0]
             rotated_translated_img = crop_data[1]
             score = crop_data[2]
@@ -288,7 +294,7 @@ def main():
             cropped_img_ = np.array(cropped_img, dtype=np.uint8)
             cropped_img_ = cv2.cvtColor(cropped_img_, cv2.COLOR_RGB2BGR)
             cropped_vid.write(cropped_img_)
-        cropped_vid.release()       
+        cropped_vid.release()
         print('all process done')
 
 
