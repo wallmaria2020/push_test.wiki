@@ -221,7 +221,7 @@ def main():
     parser.add_argument('--mirror_padding', action='store_true', default=False, help='If you add this option, mirror padding is excecuted.')
     args = parser.parse_args()
 
-    image_names = [f for f in os.listdir(args.input_dir) if f.endswith(('.png', '.jpg'))]
+    image_names = [f for f in os.listdir(args.input_dir) if f.endswith(('.png', '.jpg', '.jpeg', '.JPG'))]
     if not os.path.exists(args.output_dir):
         os.mkdir(args.output_dir)
     face_cropper = FaceCropper(args.resolution, check_resolution=False, mirror_padding=args.mirror_padding, upper_limit_of_black_region_ratio=1.)

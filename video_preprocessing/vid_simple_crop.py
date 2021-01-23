@@ -141,14 +141,15 @@ class FaceCropper:
         rotated_translated_img = Image.fromarray(rotated_translated_img_array)
 
         # crop and resize facial image
-        cropped_points = [face_center[0] - length,
-                          face_center[1] - length,
-                          face_center[0] + length,
-                          face_center[1] + length
-                          ]
+        # cropped_points = [face_center[0] - length,
+        #                   face_center[1] - length,
+        #                   face_center[0] + length,
+        #                   face_center[1] + length
+        #                   ]
+        cropped_points = [face_center[0], face_center[1], face_center[0], face_center[1]]
         # cropped_img = rotated_translated_img.crop(cropped_points)
         # return cropped_img
-        return cropped_points, rotated_translated_img
+        return cropped_points, length, rotated_translated_img
 
     def crop_face_from_path(self, image_path):
         '''
@@ -186,12 +187,14 @@ class FaceCropper:
 
         # cropped_imgs = []
         crop_coods = []
+        length_l = []
         rotated_translated_imgs = []
         self.m_all_face += len(flattened_landmarks_list)
         for flattened_landmarks in flattened_landmarks_list:
             # cropped_img = self._crop_face_by_landmarks(input_img, flattened_landmarks)
-            crop_cood, rotated_translated_img = self._crop_face_by_landmarks(input_img, flattened_landmarks)
+            crop_cood, length, rotated_translated_img = self._crop_face_by_landmarks(input_img, flattened_landmarks)
             crop_coods.append(crop_cood)
+            length_l.append(length)
             rotated_translated_imgs.append(rotated_translated_img)
             # if self.check_resolution:
             #     if cropped_img is None:
@@ -213,7 +216,7 @@ class FaceCropper:
 
             # cropped_imgs.append(cropped_img)
         # return cropped_imgs
-        return [crop_coods, rotated_translated_imgs, score_list]
+        return [crop_coods, length_l, rotated_translated_imgs, score_list]
 
     def summary(self):
         print('Resolution: %d' % self.resolution)
@@ -258,6 +261,7 @@ def main():
         #  全フレームからcropの座標を収集し，平均を算出
         i = 0
         crop_coods = []
+        length_l = []
         rotated_translated_imgs = []
         scores = []
         while(1):
@@ -270,9 +274,11 @@ def main():
             if crop_data is None:
                 continue
             crop_cood = crop_data[0]
-            rotated_translated_img = crop_data[1]
-            score = crop_data[2]
+            length = crop_data[1]
+            rotated_translated_img = crop_data[2]
+            score = crop_data[3]
             crop_coods.append(crop_cood[0])
+            length_l.append(length[0])
             rotated_translated_imgs.append(rotated_translated_img[0])
             scores.append(score[0])
             pbar.update()
@@ -280,22 +286,29 @@ def main():
         pbar.close()
         cap.release()
         print('crop done')
-        plt.plot(np.arange(len(scores)), scores, label='detect socre')
-        plt.savefig(os.path.join(args.output_dir, os.path.splitext(vid_name)[0] + '.png'))
-        plt.clf()
+        # plt.plot(np.arange(len(scores)), scores, label='detect socre')
+        # plt.savefig(os.path.join(args.output_dir, os.path.splitext(vid_name)[0] + '.png'))
+        # plt.clf()
         ####
-        # 全フレームの平均のcrop座標を使って動画をcrop
+        # 全フレームの平均のbboxのサイズを使って動画をcrop
         print('start post-process')
         crop_coods = np.array(crop_coods)
-        mean_crop_cood = np.mean(crop_coods, axis=0)
-        for rotated_translated_img in rotated_translated_imgs:
-            cropped_img = rotated_translated_img.crop(mean_crop_cood)
+        length_l = np.array(length_l)
+        mean_length = np.mean(length_l)
+        # mean_crop_cood = np.mean(crop_coods, axis=0)
+        for crop_cood, rotated_translated_img in zip(crop_coods, rotated_translated_imgs):
+            crop_cood_ = [
+                crop_cood[0] - mean_length,
+                crop_cood[1] - mean_length,
+                crop_cood[0] + mean_length,
+                crop_cood[1] + mean_length
+            ]
+            cropped_img = rotated_translated_img.crop(crop_cood_)
             cropped_img = cropped_img.resize((args.resolution, args.resolution), resample=Image.LANCZOS)
             cropped_img_ = np.array(cropped_img, dtype=np.uint8)
             cropped_img_ = cv2.cvtColor(cropped_img_, cv2.COLOR_RGB2BGR)
             cropped_vid.write(cropped_img_)
         cropped_vid.release()
-        print('all process done')
 
 
 if __name__ == '__main__':
