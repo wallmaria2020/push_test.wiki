@@ -13,8 +13,10 @@
 - `vid_simple_crop.py`
 
 ```
-python vid_simple_crop.py input_dir output_dir resolution [--mirror_padding]
+python vid_simple_crop.py input_dir output_dir resolution [--mirror_padding] [--track] [--detect_score]
 ```
 
-If you set `resolution` to `-1`, you can skip resizing process. If you add `--mirror_padding` option, images are mirror padded.
-You get 2 outputs in output_dir: cropped videos and graphs of dlib detect score.
+- If you set `resolution` to `-1`, you can skip resizing process. 
+- If you add `--mirror_padding` option, images are mirror padded.
+- If you add `--track` option, vidios tracking face center are outputted.
+- If you add `--detect_score` option, videos and socre graphs which show face detecting likelihood, are outputeed.

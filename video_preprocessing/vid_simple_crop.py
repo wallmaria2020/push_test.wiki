@@ -242,6 +242,7 @@ def main():
     parser.add_argument('resolution', type=int, help='crop resolution. If you set resolution = -1, you can skip resizing process.')
     parser.add_argument('--mirror_padding', action='store_true', default=False, help='If you add this option, mirror padding is excecuted.')
     parser.add_argument('--track', action='store_true', help='If you add this option, you get tracking face_center video.')
+    parser.add_argument('--detect_score', action='store_true', help='If you add this option, you get face detecting score graph.')
     args = parser.parse_args()
 
     # image_names = [f for f in os.listdir(args.input_dir) if f.endswith(('.png', '.jpg'))]
@@ -282,9 +283,10 @@ def main():
             i += 1
         pbar.close()
         print('crop done')
-        # plt.plot(np.arange(len(scores)), scores, label='detect socre')
-        # plt.savefig(os.path.join(args.output_dir, os.path.splitext(vid_name)[0] + '.png'))
-        # plt.clf()
+        if args.detect_score:
+            plt.plot(np.arange(len(scores)), scores, label='detect socre')
+            plt.savefig(os.path.join(args.output_dir, os.path.splitext(vid_name)[0] + '.png'))
+            plt.clf()
         ####
         # 全フレームの平均のbboxのサイズを使って動画をcrop
         print('start post-process')
