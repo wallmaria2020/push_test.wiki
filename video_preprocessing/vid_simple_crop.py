@@ -241,6 +241,7 @@ def main():
     parser.add_argument('output_dir', type=str)
     parser.add_argument('resolution', type=int, help='crop resolution. If you set resolution = -1, you can skip resizing process.')
     parser.add_argument('--mirror_padding', action='store_true', default=False, help='If you add this option, mirror padding is excecuted.')
+    parser.add_argument('--track', action='store_true', help='If you add this option, you get tracking face_center video.')
     args = parser.parse_args()
 
     # image_names = [f for f in os.listdir(args.input_dir) if f.endswith(('.png', '.jpg'))]
@@ -252,11 +253,7 @@ def main():
         vid_name = os.path.basename(vid_path)
         tqdm.write(vid_name)
         cap = cv2.VideoCapture(vid_path)
-        fmt = cv2.VideoWriter_fourcc('m', 'p', '4', 'v')
-        fps = cap.get(cv2.CAP_PROP_FPS)
-        size = (args.resolution, args.resolution)
         total_frame = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        cropped_vid = cv2.VideoWriter(os.path.join(args.output_dir, vid_name), fmt, fps, size)
         pbar = tqdm(total=total_frame)
         #  全フレームからcropの座標を収集し，平均を算出
         i = 0
@@ -284,7 +281,6 @@ def main():
             pbar.update()
             i += 1
         pbar.close()
-        cap.release()
         print('crop done')
         # plt.plot(np.arange(len(scores)), scores, label='detect socre')
         # plt.savefig(os.path.join(args.output_dir, os.path.splitext(vid_name)[0] + '.png'))
@@ -292,11 +288,18 @@ def main():
         ####
         # 全フレームの平均のbboxのサイズを使って動画をcrop
         print('start post-process')
+        fmt = cv2.VideoWriter_fourcc('m', 'p', '4', 'v')
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        size = (args.resolution, args.resolution)
+        cropped_vid = cv2.VideoWriter(os.path.join(args.output_dir, vid_name), fmt, fps, size)
+
         crop_coods = np.array(crop_coods)
         length_l = np.array(length_l)
         mean_length = np.mean(length_l)
-        # mean_crop_cood = np.mean(crop_coods, axis=0)
+        mean_crop_cood = np.mean(crop_coods, axis=0)
         for crop_cood, rotated_translated_img in zip(crop_coods, rotated_translated_imgs):
+            if not args.track:
+                crop_cood = mean_crop_cood
             crop_cood_ = [
                 crop_cood[0] - mean_length,
                 crop_cood[1] - mean_length,
@@ -308,8 +311,9 @@ def main():
             cropped_img_ = np.array(cropped_img, dtype=np.uint8)
             cropped_img_ = cv2.cvtColor(cropped_img_, cv2.COLOR_RGB2BGR)
             cropped_vid.write(cropped_img_)
+        cap.release()
         cropped_vid.release()
-
+        break
 
 if __name__ == '__main__':
     main()
