@@ -1,4 +1,4 @@
-
+# 何ができるのか
 Audio-Driven Emotional Video Portraits 
 ビデオポートレート、Emotional Video Portraits（EVP）により、音声情報とターゲットビデオが与えられると、感情をコントロールし、自由に感情を変更できる、被写体が話せるポートレート(ビデオ)を作成できる。
 
