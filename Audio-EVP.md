@@ -41,6 +41,7 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 60人の俳優/女優と8つの感情カテゴリを持つ高品質の感情的な視聴覚データセットでるMEADで、評価した。
 
 比較として、3つの既存手法を引用した。
+
 1.	The method of Chen et al. Lele Chen, Ross K Maddox, Zhiyao Duan, and Chenliang Xu. Hierarchical cross-modal talking face generation with dynamic pixel-wise loss. In Proceedings of the IEEE Confer- ence on Computer Vision and Pattern Recognition (CVPR), 2019. 2, 3, 5, 6, 7
 
 2.The method of Song et al. Linsen Song, Wayne Wu, Chen Qian, Ran He, and Chen Change Loy. Everybody’s talkin’: Let me talk as you want. arXiv preprint arXiv:2001.05201, 2020. 2, 3, 6, 7
@@ -52,8 +53,11 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 3は、感情を操作する能力を備えた最初の話す顔生成アプローチを提案する最も関連性の高い方法
 
 実験結果
+
 評価方法
+
 定性的評価
+
 合成された話す顔のビデオが現実的であるかどうか、顔の動きが音声と同期するかどうか、生成された顔の感情の正確さという3つの異なる基準で評価された。
 (1)	視聴覚同期とビデオ品質に基づいて特定のビデオを判断、1から5のスコアで被験者が評価
 (2)	背景音のない本当の感情的なビデオクリップを見せた後、音声なしで生成されたビデオの感情カテゴリを選択しその精度を確認
@@ -61,6 +65,7 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 Figure 6: User study. User study results of audio-visual synchro- nization, video quality and emotion accuracy. 図の挿入
 
 定量的評価
+
 Table1
 提案手法が、既存手法よりも有効であると判断した。
 視聴覚同期の精度 (M-LD, M-LVD)、顔の表情の精度 (F-LD, F-LVD) 
