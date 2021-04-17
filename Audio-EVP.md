@@ -33,8 +33,11 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 
 比較として、3つの既存手法を引用した。
 1.	The method of Chen et al. Lele Chen, Ross K Maddox, Zhiyao Duan, and Chenliang Xu. Hierarchical cross-modal talking face generation with dynamic pixel-wise loss. In Proceedings of the IEEE Confer- ence on Computer Vision and Pattern Recognition (CVPR), 2019. 2, 3, 5, 6, 7
+
 2.The method of Song et al. Linsen Song, Wayne Wu, Chen Qian, Ran He, and Chen Change Loy. Everybody’s talkin’: Let me talk as you want. arXiv preprint arXiv:2001.05201, 2020. 2, 3, 6, 7
+
 3.Wang et al. Kaisiyuan Wang, Qianyi Wu, Linsen Song, Zhuoqian Yang, Wayne Wu, Chen Qian, Ran He, Yu Qiao, and Chen Change Loy. Mead: A large-scale audio-visual dataset for emotional talking-face generation. In ECCV, 2020. 2, 3, 4, 6, 7, 8 
+
 1は、ランドマークに基づいて顔の動きを合成し、attention技術を使用して品質向上させる画像ベースの方法
 2は、3D顔モデルを適用して音声ベースのビデオポートレートの編集を実現する動画ベースの方法です。
 3は、感情を操作する能力を備えた最初の話す顔生成アプローチを提案する最も関連性の高い方法
