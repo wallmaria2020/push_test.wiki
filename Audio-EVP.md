@@ -7,16 +7,21 @@ Abstruct
 
 先行研究
 音声情報と顔の一部のパーツ（口など）との関係に着目した方法のみ。
+
 自然な人間の顔の最も重要な特徴の1つである顔と対応する感情には、注目されていない。
+
 ビデオベースの感情操作可能な顔生成ツールは存在しない。
 
 EVPシステムを成功させる上での問題点
 ・音声情報から感情要素を抽出するのは難しい
+
 ・音声情報から作成した顔情報と元のターゲットビデオ内の顔情報とを組み合わせるのは難しい←大きく異なる顔の動きになる可能性があるため
 
 EVPでは、2つの重要な構成要素、
 Cross-Reconstructed Emotion Disentanglement  
+
 Target-Adaptive Face Synthesis. 
+
 を用いることで、音声情報ベースのポートレート上の感情操作が可能となっている。
 
 Figure 2: Overview of our Emotional Video Portrait algorithm. 図の挿入
