@@ -59,8 +59,11 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 定性的評価
 
 合成された話す顔のビデオが現実的であるかどうか、顔の動きが音声と同期するかどうか、生成された顔の感情の正確さという3つの異なる基準で評価された。
+
 (1)	視聴覚同期とビデオ品質に基づいて特定のビデオを判断、1から5のスコアで被験者が評価
+
 (2)	背景音のない本当の感情的なビデオクリップを見せた後、音声なしで生成されたビデオの感情カテゴリを選択しその精度を確認
+
 提案手法は既存手法よりも評価が高かった。
 Figure 6: User study. User study results of audio-visual synchro- nization, video quality and emotion accuracy. 図の挿入
 
