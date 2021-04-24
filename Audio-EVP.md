@@ -27,6 +27,7 @@ Target-Adaptive Face Synthesis.
 ### Cross-Reconstructed Emotion Disentanglement
 ターゲットビデオからランドマーク情報を、音声情報から意味的要素と感情要素を抽出
 そして感情的でダイナミックな2D顔画像のランドマークを生成する。図3を参照
+
 ![cr1](https://user-images.githubusercontent.com/75981777/115942337-b6204900-a4e4-11eb-9a79-c744ccbdf6ff.png)
 
 ### Target-Adaptive Face Synthesis
@@ -43,8 +44,7 @@ Target-Adaptive Face Synthesis.
 60人の俳優/女優と8つの感情カテゴリを持つ高品質の感情的な視聴覚データセットでるMEADで、評価した。
 
 比較として、3つの既存手法を引用した。
-
-1.	The method of Chen et al. Lele Chen, Ross K Maddox, Zhiyao Duan, and Chenliang Xu. Hierarchical cross-modal talking face generation with dynamic pixel-wise loss. In Proceedings of the IEEE Confer- ence on Computer Vision and Pattern Recognition (CVPR), 2019. 2, 3, 5, 6, 7
+1.The method of Chen et al. Lele Chen, Ross K Maddox, Zhiyao Duan, and Chenliang Xu. Hierarchical cross-modal talking face generation with dynamic pixel-wise loss. In Proceedings of the IEEE Confer- ence on Computer Vision and Pattern Recognition (CVPR), 2019. 2, 3, 5, 6, 7
 
 2.The method of Song et al. Linsen Song, Wayne Wu, Chen Qian, Ran He, and Chen Change Loy. Everybody’s talkin’: Let me talk as you want. arXiv preprint arXiv:2001.05201, 2020. 2, 3, 6, 7
 
