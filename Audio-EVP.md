@@ -66,7 +66,8 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 (2)	背景音のない本当の感情的なビデオクリップを見せた後、音声なしで生成されたビデオの感情カテゴリを選択しその精度を確認
 
 提案手法は既存手法よりも評価が高かった。
-Figure 6: User study. User study results of audio-visual synchro- nization, video quality and emotion accuracy. 図の挿入
+
+![evp_result1](https://user-images.githubusercontent.com/75981777/115942371-f1bb1300-a4e4-11eb-8a08-d0c947191d09.png)
 
 定量的評価
 
