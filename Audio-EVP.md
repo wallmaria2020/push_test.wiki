@@ -44,6 +44,7 @@ Target-Adaptive Face Synthesis.
 60人の俳優/女優と8つの感情カテゴリを持つ高品質の感情的な視聴覚データセットでるMEADで、評価した。
 
 比較として、3つの既存手法を引用した。
+
 1.The method of Chen et al. Lele Chen, Ross K Maddox, Zhiyao Duan, and Chenliang Xu. Hierarchical cross-modal talking face generation with dynamic pixel-wise loss. In Proceedings of the IEEE Confer- ence on Computer Vision and Pattern Recognition (CVPR), 2019. 2, 3, 5, 6, 7
 
 2.The method of Song et al. Linsen Song, Wayne Wu, Chen Qian, Ran He, and Chen Change Loy. Everybody’s talkin’: Let me talk as you want. arXiv preprint arXiv:2001.05201, 2020. 2, 3, 6, 7
