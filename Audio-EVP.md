@@ -23,6 +23,7 @@ Cross-Reconstructed Emotion Disentanglement
 Target-Adaptive Face Synthesis. 
 
 を用いることで、音声情報ベースのポートレート上の感情操作が可能となっている。
+/Users/todahikaru/Desktop/cr1.png
 
 Figure 2: Overview of our Emotional Video Portrait algorithm. 図の挿入
 
