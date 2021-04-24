@@ -26,8 +26,6 @@ Target-Adaptive Face Synthesis.
 
 ![cr1](https://user-images.githubusercontent.com/75981777/115942337-b6204900-a4e4-11eb-9a79-c744ccbdf6ff.png)
 
-Figure 2: Overview of our Emotional Video Portrait algorithm. 図の挿入
-
 ### Cross-Reconstructed Emotion Disentanglement
 ターゲットビデオからランドマーク情報を、音声情報から意味的要素と感情要素を抽出
 そして感情的でダイナミックな2D顔画像のランドマークを生成する。図3を参照
