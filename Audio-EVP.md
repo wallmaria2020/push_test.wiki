@@ -24,6 +24,8 @@ Target-Adaptive Face Synthesis.
 
 を用いることで、音声情報ベースのポートレート上の感情操作が可能となっている。
 
+![cr1](https://user-images.githubusercontent.com/75981777/115942337-b6204900-a4e4-11eb-9a79-c744ccbdf6ff.png)
+
 Figure 2: Overview of our Emotional Video Portrait algorithm. 図の挿入
 
 ### Cross-Reconstructed Emotion Disentanglement
