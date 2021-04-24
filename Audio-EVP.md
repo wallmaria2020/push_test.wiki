@@ -24,12 +24,10 @@ Target-Adaptive Face Synthesis.
 
 を用いることで、音声情報ベースのポートレート上の感情操作が可能となっている。
 
-![cr1](https://user-images.githubusercontent.com/75981777/115942337-b6204900-a4e4-11eb-9a79-c744ccbdf6ff.png)
-
 ### Cross-Reconstructed Emotion Disentanglement
 ターゲットビデオからランドマーク情報を、音声情報から意味的要素と感情要素を抽出
 そして感情的でダイナミックな2D顔画像のランドマークを生成する。図3を参照
-Figure 3: Cross-reconstruction for disentanglement. 図の挿入
+![cr1](https://user-images.githubusercontent.com/75981777/115942337-b6204900-a4e4-11eb-9a79-c744ccbdf6ff.png)
 
 ### Target-Adaptive Face Synthesis
 ここでは、新しく生成された顔のランドマークをターゲットビデオの自然な頭の向きに合わせる。
@@ -37,6 +35,9 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 音声情報では向き情報が与えられないため、生成されたランドマークと、ターゲットビデオの頭のポーズや動きの大きな変動との間にギャップがある。
 
 そのため、3D対応の位置合わせアルゴリズムを使用して、2Dランドマークをターゲットビデオに投影する。次に、Edge-to-Videoネットワークを学習させ、高品質の感情的なビデオポートレートを生成。図2の右部分を参照
+
+![tafs](https://user-images.githubusercontent.com/75981777/115942563-d7356980-a4e5-11eb-8132-7820f066ec61.png)
+
 
 ### 　実験方法
 60人の俳優/女優と8つの感情カテゴリを持つ高品質の感情的な視聴覚データセットでるMEADで、評価した。
