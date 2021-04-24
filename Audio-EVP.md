@@ -71,12 +71,12 @@ Figure 3: Cross-reconstruction for disentanglement. 図の挿入
 
 定量的評価
 
-Table1
 提案手法が、既存手法よりも有効であると判断した。
 視聴覚同期の精度 (M-LD, M-LVD)、顔の表情の精度 (F-LD, F-LVD) 
 動画の精度 (SSIM, PSNR, FID). 
 
-Table2
+![evp_result2](https://user-images.githubusercontent.com/75981777/115942376-f4b60380-a4e4-11eb-8f72-6cad51018b1f.png)
+
 EVPで導入した4つの損失関数の、精度への寄与を評価
 評価結果から、導入した全ての損失関数が有効であったと判断した。
 Lcla: 分類損失(様々ある感情要素の中から抽出させる感情要素に対して働く)
@@ -84,6 +84,8 @@ Lcon:コンテンツ損失（音声サンプルの使用量を制御させるた
 Lself:自己再構成損失（エンコーダー、デコーダーにより働く）
 Lcross:相互再構成損失（複数ある音声サンプルによって再構成させる場合に働く）
 Lcla 　式4、Lcon 式5、Lself 式3、Lcross 式２
+
+![result_loss](https://user-images.githubusercontent.com/75981777/115942465-61310280-a4e5-11eb-948f-85a670478cb8.png)
 
 ## 導入する際のコストについて
 ソースコードについて
